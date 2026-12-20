@@ -250,7 +250,6 @@ def make_fig16_ibl_allen_ccf(anat: dict[str, Any]) -> None:
     ax.set_title("Real Allen CCF v3 regions sampled (top 14)")
     ax.grid(axis="x")
 
-    fig.suptitle("Real Allen CCF v3 mouse brain anatomy of IBL Neuropixels recordings (10/12 mice with published histology)", x=0.02, y=0.99, ha="left", fontsize=10.8, fontweight="bold", color=C_HERO)
     unreg_txt = ", ".join(anat["unregistered_mice"])
     fig.text(0.02, 0.008, f"Source: s3://ibl-brain-wide-map-public + Allen CCF v3 50 μm template (iblatlas). Transparent omission: {unreg_txt} lack published CCF registration on S3.", fontsize=6.8, color=C_GRAY)
     save_prima_fig(fig, FIGS, "fig16_ibl_allen_ccf_anatomy")
@@ -358,7 +357,6 @@ def make_fig17_mcmaze_spatiotemporal(st_all: dict[str, Any], p4v1: dict[str, Any
             ax.set_ylabel("Mean neuron r")
             ax.set_title("Over time & space", fontsize=8.2); ax.grid(axis="y")
 
-    fig.suptitle("Space- and time-resolved neural reconstruction on real macaque MC_Maze (DANDI:000128 & 000140)", x=0.02, y=0.99, ha="left", fontsize=10.8, fontweight="bold", color=C_HERO)
     save_prima_fig(fig, FIGS, "fig17_mcmaze_spatial_temporal_alignment")
 
 
@@ -368,7 +366,7 @@ def make_fig17_mcmaze_spatiotemporal(st_all: dict[str, Any], p4v1: dict[str, Any
 def make_fig18_universal_leaderboards(p2: dict[str, Any], p3: dict[str, Any], drl: list[dict[str, Any]], p4v2: dict[str, Any]) -> None:
     fig = plt.figure(figsize=(15.8, 10.4))
     gs = gridspec.GridSpec(3, 5, height_ratios=[1.18, 0.72, 1.50], wspace=0.64, hspace=0.74)
-    fig.subplots_adjust(left=0.075, right=0.975, top=0.90, bottom=0.055)
+    fig.subplots_adjust(left=0.075, right=0.975, top=0.95, bottom=0.055)
 
     # Extract real scores across all 5 suites
     rl_c = p3["rliable_cognitive"]["summary_by_algo"]
@@ -492,7 +490,6 @@ def make_fig18_universal_leaderboards(p2: dict[str, Any], p3: dict[str, Any], dr
     handles, labels = ax_w1.get_legend_handles_labels()
     ax_leg.legend(handles, labels, loc="center", fontsize=8.2, frameon=True, facecolor="#F9FAFB", edgecolor=C_LIGHT, title="Model Family\n(matched ~60k)", title_fontsize=8.0)
 
-    fig.suptitle("Multi-suite leaderboards, parameter-matched parity, and polar rank profiles", x=0.02, y=0.985, ha="left", fontsize=11.4, fontweight="bold", color=C_HERO)
     save_prima_fig(fig, FIGS, "fig18_universal_leaderboards_and_polar_ranks")
 
 

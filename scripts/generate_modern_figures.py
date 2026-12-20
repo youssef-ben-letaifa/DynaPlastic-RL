@@ -90,9 +90,6 @@ def make_fig01_architecture_hero(p2: dict[str, Any]) -> None:
     ax.set_ylim(0, 8.6)
     ax.axis("off")
 
-    # Title banner
-    fig.text(0.025, 0.955, "DynaPlastic-RL: Homeostatic Neuromodulated Plasticity Blueprint", fontsize=13.0, fontweight="bold", color=SLATE_DARK)
-    fig.text(0.025, 0.925, "Closed-loop continual actor-critic uniting local dendritic-plateau Gamma cascades, zero-shock homeostasis, and low-rank neuromodulation", fontsize=8.8, color=SLATE_MUTED)
 
     # ===== SWIMLANE I (Top): Environment & Non-Stationarity =====
     rounded_card(ax, 0.25, 6.55, 15.5, 1.75, fc="#F8FAFC", ec="#CBD5E1", lw=1.0, r=0.18, zorder=1)
@@ -299,7 +296,6 @@ def make_fig02_benchmark_cohort(p2: dict[str, Any], manifests: dict[str, Any]) -
     ax.legend(loc="lower right", fontsize=6.6)
     ax.grid(axis="x")
 
-    fig.suptitle("Real electrophysiology cohort and parameter-matched experimental design", x=0.02, y=1.04, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig02_benchmark_cohort")
 
 
@@ -361,7 +357,6 @@ def make_fig03_radar_and_distributions(p3: dict[str, Any], cog_runs: list[dict[s
     ax_b.set_title("Full seed-by-task distribution (n = 40 runs / algorithm)")
     ax_b.grid(axis="y")
 
-    fig.suptitle("Multi-axis continual RL profile and individual seed-task distributions", x=0.02, y=1.08, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig03_continual_radar_and_distributions")
 
 
@@ -435,7 +430,6 @@ def make_fig04_learning_and_recovery(p3: dict[str, Any], cog_runs: list[dict[str
     ax.set_title("Effective rank predicts regime-shift recovery")
     ax.grid(True)
 
-    fig.suptitle("Continual learning dynamics, delay tiers, and recovery predictability", x=0.02, y=0.99, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig04_learning_curves_and_recovery")
 
 
@@ -482,7 +476,6 @@ def make_fig05_vignette_delayed_credit(drl: list[dict[str, Any]]) -> None:
 
     panel_label(axes[2], "c"); _bar_with_dots(axes[2], 250, "Extreme delay survival (T = 250)", highlight_dp=True)
 
-    fig.suptitle("Case study vignette: DP-CET preserves credit across 100–250 step reward delays", x=0.02, y=1.04, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig05_vignette_delayed_credit")
 
 
@@ -555,7 +548,6 @@ def make_fig06_vignette_identity_causal(p3: dict[str, Any], p4v1: dict[str, Any]
     ax.set_ylabel("Zero-shot ΔGAPₑ"); ax.set_title("2.5× mass transfer gap")
     ax.grid(axis="y")
 
-    fig.suptitle("Case study vignettes: IBL orthogonal subject erasure and causal closed-loop perturbation", x=0.02, y=0.99, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig06_vignette_identity_and_causal")
 
 
@@ -620,7 +612,6 @@ def make_fig07_extended_pipeline(manifests: dict[str, Any]) -> None:
     ax_n.fill_between(u, 0.5, 1.5, color=VIOLET, alpha=0.08)
     ax_n.set_xlabel("Hidden gate input u = U tanh(V c)"); ax_n.set_ylabel("Modulation amplitude"); ax_n.set_title("Stage 3: Bounded LR-NCG gating"); ax_n.legend(loc="upper left", fontsize=6.5); ax_n.grid(True)
 
-    fig.suptitle("Extended technical pipeline: split integrity, Gamma cascades, derivative floors, and context gating", x=0.02, y=0.99, ha="left", fontsize=10.6, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig07_pipeline_extended_schematic")
 
 
@@ -668,7 +659,6 @@ def make_fig08_rliable(p3: dict[str, Any]) -> None:
     ax.set_yticks(np.arange(len(pk_list))); ax.set_yticklabels([VARIANT_LABELS[k.split("_vs_")[1]] for k in pk_list], fontsize=7.0); ax.invert_yaxis()
     ax.set_xlim(0.25, 0.80); ax.set_xlabel("P(DynaPlastic-RL > X)"); ax.set_title("Probability of improvement"); ax.grid(axis="x")
 
-    fig.suptitle("Stratified bootstrap continual RL evaluation (50,000 replicates; 2,000 PoI)", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig08_rliable_continual_rl")
 
 
@@ -706,7 +696,6 @@ def make_fig09_delay_and_order(bptt: list[dict[str, Any]], drl: list[dict[str, A
     ax.set_xlabel("Reward delay T"); ax.set_ylabel("Cascade order n"); ax.set_title("DP-CET order ablation (n = 6 / cell)")
     cbar = fig.colorbar(im, ax=ax, shrink=0.84, pad=0.04); cbar.set_label("Mean return", fontsize=7.0)
 
-    fig.suptitle("Delayed credit assignment: trace cosine vs. BPTT, RL scaling, and cascade-order ablation", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig09_delay_credit_and_order_ablation")
 
 
@@ -728,7 +717,6 @@ def make_fig10_plasticity_dynamics(deep_runs: list[dict[str, Any]]) -> None:
             ax.fill_between(x, mu - sem, mu + sem, color=VARIANT_COLORS[v], alpha=0.12)
         ax.set_xlabel("Training rollout (80 steps each)"); ax.set_ylabel(ylab); ax.set_title(title); ax.grid(True)
     axes[0, 0].legend(loc="best", fontsize=6.6, ncol=2)
-    fig.suptitle("Internal plasticity trajectories tracked continuously across motor shifts (n = 6 seeds)", x=0.02, y=0.99, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig10_plasticity_dynamics_and_readiness")
 
 
@@ -745,7 +733,6 @@ def make_fig11_deep_continual(deep_runs: list[dict[str, Any]]) -> None:
         ax.axhline(0.0, color=SLATE_DARK, lw=0.7)
         ax.set_xticks(x); ax.set_xticklabels([VARIANT_LABELS[v] for v in order_v], rotation=35, ha="right", fontsize=6.8)
         ax.set_ylabel("Final-quarter return (mean ± s.e.m.)"); ax.set_title(title); ax.grid(axis="y")
-    fig.suptitle("Deep-horizon continual training summary (n = 6 seeds; Smooth-Leaky rank & churn tradeoff)", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig11_deep_continual_benchmark")
 
 
@@ -771,7 +758,6 @@ def make_fig12_matched_modal_alignment(p4v2: dict[str, Any]) -> None:
             if k_metric == "dsa":
                 ax.set_ylim(max(0.0, min(vals) - 0.05), min(1.0, max(vals) + 0.05))
             ax.grid(axis="y")
-    fig.suptitle("Matched-modal 3-seed neural alignment (Ridge, PLS, Partial RSA, DSA vs. dual nulls)", x=0.02, y=0.99, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig12_brain_alignment_matched_modal")
 
 
@@ -807,7 +793,6 @@ def make_fig13_ibl_atlas(p4v2: dict[str, Any]) -> None:
     ax.set_xticks(xi); ax.set_xticklabels([VARIANT_LABELS[m] for m in show_id], rotation=30, ha="right", fontsize=6.5)
     ax.set_ylim(0, 0.58); ax.set_ylabel("Latent variance fraction"); ax.set_title("Identity Trap across 3 seeds"); ax.legend(loc="upper center", ncol=2, fontsize=6.0); ax.grid(axis="y")
 
-    fig.suptitle("IBL Brain-wide Map animal-level and lab-level alignment atlas", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig13_ibl_per_animal_and_lab_atlas")
 
 
@@ -842,7 +827,6 @@ def make_fig14_causal_and_pr(p4v1: dict[str, Any], p4v2: dict[str, Any]) -> None
     ax.text(0.96, 0.06, f"ρ={cp['spearman_pr_vs_slope']:.3f}\np={cp['p_two_sided']:.2g}", transform=ax.transAxes, ha="right", va="bottom", fontsize=6.4, bbox=dict(boxstyle="round,pad=0.22", fc=CARD_BG, ec=BORDER_LIGHT))
     ax.set_xlabel("Input-grad. participation ratio"); ax.set_ylabel("Control slope"); ax.set_title("PR vs. controllability (42 ckpts)"); ax.legend(loc="best", fontsize=6.1); ax.grid(True)
 
-    fig.suptitle("Causal in-silico lesioning, KL dose-response, and controllability predictor audit", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig14_causal_lesions_and_controllability")
 
 
@@ -887,7 +871,6 @@ def make_fig15_ablation_failure_atlas(p3: dict[str, Any]) -> None:
     ax.set_xticks(xw); ax.set_xticklabels([VARIANT_LABELS[k] for k in w_ord], rotation=35, ha="right", fontsize=6.6)
     ax.set_ylabel("Raw cognitive return"); ax.set_title("Worst-case failure tail audit"); ax.legend(loc="best", fontsize=6.3); ax.grid(axis="y")
 
-    fig.suptitle("Per-task ablation atlas, component deltas, and worst-case failure audit", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig15_ablation_matrix_and_failure_atlas")
 
 

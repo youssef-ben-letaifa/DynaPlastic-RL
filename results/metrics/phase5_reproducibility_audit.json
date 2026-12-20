@@ -120,241 +120,241 @@
       "check": "figure_pdf:fig01_architecture_hero",
       "path": "results\\figures\\fig01_architecture_hero.pdf",
       "ok": true,
-      "bytes": 75105
+      "bytes": 74360
     },
     {
       "check": "figure_png:fig01_architecture_hero",
       "path": "results\\figures\\fig01_architecture_hero.png",
       "ok": true,
-      "bytes": 673830
+      "bytes": 629083
     },
     {
       "check": "figure_pdf:fig02_benchmark_cohort",
       "path": "results\\figures\\fig02_benchmark_cohort.pdf",
       "ok": true,
-      "bytes": 34951
+      "bytes": 34151
     },
     {
       "check": "figure_png:fig02_benchmark_cohort",
       "path": "results\\figures\\fig02_benchmark_cohort.png",
       "ok": true,
-      "bytes": 248377
+      "bytes": 231084
     },
     {
       "check": "figure_pdf:fig03_continual_radar_and_distributions",
       "path": "results\\figures\\fig03_continual_radar_and_distributions.pdf",
       "ok": true,
-      "bytes": 50513
+      "bytes": 49837
     },
     {
       "check": "figure_png:fig03_continual_radar_and_distributions",
       "path": "results\\figures\\fig03_continual_radar_and_distributions.png",
       "ok": true,
-      "bytes": 632483
+      "bytes": 614754
     },
     {
       "check": "figure_pdf:fig04_learning_curves_and_recovery",
       "path": "results\\figures\\fig04_learning_curves_and_recovery.pdf",
       "ok": true,
-      "bytes": 59628
+      "bytes": 59338
     },
     {
       "check": "figure_png:fig04_learning_curves_and_recovery",
       "path": "results\\figures\\fig04_learning_curves_and_recovery.png",
       "ok": true,
-      "bytes": 1032185
+      "bytes": 1009616
     },
     {
       "check": "figure_pdf:fig05_vignette_delayed_credit",
       "path": "results\\figures\\fig05_vignette_delayed_credit.pdf",
       "ok": true,
-      "bytes": 37868
+      "bytes": 36678
     },
     {
       "check": "figure_png:fig05_vignette_delayed_credit",
       "path": "results\\figures\\fig05_vignette_delayed_credit.png",
       "ok": true,
-      "bytes": 225293
+      "bytes": 196157
     },
     {
       "check": "figure_pdf:fig06_vignette_identity_and_causal",
       "path": "results\\figures\\fig06_vignette_identity_and_causal.pdf",
       "ok": true,
-      "bytes": 40124
+      "bytes": 39749
     },
     {
       "check": "figure_png:fig06_vignette_identity_and_causal",
       "path": "results\\figures\\fig06_vignette_identity_and_causal.png",
       "ok": true,
-      "bytes": 361876
+      "bytes": 340038
     },
     {
       "check": "figure_pdf:fig07_pipeline_extended_schematic",
       "path": "results\\figures\\fig07_pipeline_extended_schematic.pdf",
       "ok": true,
-      "bytes": 56319
+      "bytes": 49438
     },
     {
       "check": "figure_png:fig07_pipeline_extended_schematic",
       "path": "results\\figures\\fig07_pipeline_extended_schematic.png",
       "ok": true,
-      "bytes": 557941
+      "bytes": 529634
     },
     {
       "check": "figure_pdf:fig08_rliable_continual_rl",
       "path": "results\\figures\\fig08_rliable_continual_rl.pdf",
       "ok": true,
-      "bytes": 46136
+      "bytes": 44801
     },
     {
       "check": "figure_png:fig08_rliable_continual_rl",
       "path": "results\\figures\\fig08_rliable_continual_rl.png",
       "ok": true,
-      "bytes": 385774
+      "bytes": 366025
     },
     {
       "check": "figure_pdf:fig09_delay_credit_and_order_ablation",
       "path": "results\\figures\\fig09_delay_credit_and_order_ablation.pdf",
       "ok": true,
-      "bytes": 40377
+      "bytes": 39505
     },
     {
       "check": "figure_png:fig09_delay_credit_and_order_ablation",
       "path": "results\\figures\\fig09_delay_credit_and_order_ablation.png",
       "ok": true,
-      "bytes": 285889
+      "bytes": 260542
     },
     {
       "check": "figure_pdf:fig10_plasticity_dynamics_and_readiness",
       "path": "results\\figures\\fig10_plasticity_dynamics_and_readiness.pdf",
       "ok": true,
-      "bytes": 61909
+      "bytes": 60958
     },
     {
       "check": "figure_png:fig10_plasticity_dynamics_and_readiness",
       "path": "results\\figures\\fig10_plasticity_dynamics_and_readiness.png",
       "ok": true,
-      "bytes": 1277501
+      "bytes": 1245865
     },
     {
       "check": "figure_pdf:fig11_deep_continual_benchmark",
       "path": "results\\figures\\fig11_deep_continual_benchmark.pdf",
       "ok": true,
-      "bytes": 40242
+      "bytes": 31551
     },
     {
       "check": "figure_png:fig11_deep_continual_benchmark",
       "path": "results\\figures\\fig11_deep_continual_benchmark.png",
       "ok": true,
-      "bytes": 251417
+      "bytes": 224152
     },
     {
       "check": "figure_pdf:fig12_brain_alignment_matched_modal",
       "path": "results\\figures\\fig12_brain_alignment_matched_modal.pdf",
       "ok": true,
-      "bytes": 47388
+      "bytes": 46630
     },
     {
       "check": "figure_png:fig12_brain_alignment_matched_modal",
       "path": "results\\figures\\fig12_brain_alignment_matched_modal.png",
       "ok": true,
-      "bytes": 750221
+      "bytes": 713438
     },
     {
       "check": "figure_pdf:fig13_ibl_per_animal_and_lab_atlas",
       "path": "results\\figures\\fig13_ibl_per_animal_and_lab_atlas.pdf",
       "ok": true,
-      "bytes": 43701
+      "bytes": 42655
     },
     {
       "check": "figure_png:fig13_ibl_per_animal_and_lab_atlas",
       "path": "results\\figures\\fig13_ibl_per_animal_and_lab_atlas.png",
       "ok": true,
-      "bytes": 288183
+      "bytes": 273925
     },
     {
       "check": "figure_pdf:fig14_causal_lesions_and_controllability",
       "path": "results\\figures\\fig14_causal_lesions_and_controllability.pdf",
       "ok": true,
-      "bytes": 39709
+      "bytes": 39344
     },
     {
       "check": "figure_png:fig14_causal_lesions_and_controllability",
       "path": "results\\figures\\fig14_causal_lesions_and_controllability.png",
       "ok": true,
-      "bytes": 343521
+      "bytes": 323844
     },
     {
       "check": "figure_pdf:fig15_ablation_matrix_and_failure_atlas",
       "path": "results\\figures\\fig15_ablation_matrix_and_failure_atlas.pdf",
       "ok": true,
-      "bytes": 43885
+      "bytes": 43039
     },
     {
       "check": "figure_png:fig15_ablation_matrix_and_failure_atlas",
       "path": "results\\figures\\fig15_ablation_matrix_and_failure_atlas.png",
       "ok": true,
-      "bytes": 308240
+      "bytes": 292389
     },
     {
       "check": "figure_pdf:fig16_ibl_allen_ccf_anatomy",
       "path": "results\\figures\\fig16_ibl_allen_ccf_anatomy.pdf",
       "ok": true,
-      "bytes": 808341
+      "bytes": 806705
     },
     {
       "check": "figure_png:fig16_ibl_allen_ccf_anatomy",
       "path": "results\\figures\\fig16_ibl_allen_ccf_anatomy.png",
       "ok": true,
-      "bytes": 1914576
+      "bytes": 1887270
     },
     {
       "check": "figure_pdf:fig17_mcmaze_spatial_temporal_alignment",
       "path": "results\\figures\\fig17_mcmaze_spatial_temporal_alignment.pdf",
       "ok": true,
-      "bytes": 73764
+      "bytes": 72739
     },
     {
       "check": "figure_png:fig17_mcmaze_spatial_temporal_alignment",
       "path": "results\\figures\\fig17_mcmaze_spatial_temporal_alignment.png",
       "ok": true,
-      "bytes": 916721
+      "bytes": 883949
     },
     {
       "check": "figure_pdf:fig18_universal_leaderboards_and_polar_ranks",
       "path": "results\\figures\\fig18_universal_leaderboards_and_polar_ranks.pdf",
       "ok": true,
-      "bytes": 68402
+      "bytes": 61863
     },
     {
       "check": "figure_png:fig18_universal_leaderboards_and_polar_ranks",
       "path": "results\\figures\\fig18_universal_leaderboards_and_polar_ranks.png",
       "ok": true,
-      "bytes": 965006
+      "bytes": 977106
     },
     {
       "check": "figure_pdf:fig19_v2_confirmatory_continual_and_rescue",
       "path": "results\\figures\\fig19_v2_confirmatory_continual_and_rescue.pdf",
       "ok": true,
-      "bytes": 65932
+      "bytes": 64500
     },
     {
       "check": "figure_png:fig19_v2_confirmatory_continual_and_rescue",
       "path": "results\\figures\\fig19_v2_confirmatory_continual_and_rescue.png",
       "ok": true,
-      "bytes": 883405
+      "bytes": 862283
     },
     {
       "check": "figure_pdf:fig20_delay_replication_oblique_leace_and_lmm",
       "path": "results\\figures\\fig20_delay_replication_oblique_leace_and_lmm.pdf",
       "ok": true,
-      "bytes": 45613
+      "bytes": 44832
     },
     {
       "check": "figure_png:fig20_delay_replication_oblique_leace_and_lmm",
       "path": "results\\figures\\fig20_delay_replication_oblique_leace_and_lmm.png",
       "ok": true,
-      "bytes": 517904
+      "bytes": 487983
     },
     {
       "check": "hparam_sweep.csv",

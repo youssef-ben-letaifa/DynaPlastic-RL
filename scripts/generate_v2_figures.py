@@ -161,7 +161,6 @@ def make_fig19(v2: dict[str, Any], v2_deep: list[dict[str, Any]], v1_deep: list[
     ax.legend(loc="best", fontsize=6.0)
     ax.grid(True)
 
-    fig.suptitle("DynaPlastic-RL v2 confirmatory suite: shift-gated churn, Gamma isolation & matched baselines", x=0.02, y=0.985, ha="left", fontsize=11.0, fontweight="bold", color=C_HERO)
     save_prima_fig(fig, FIGS, "fig19_v2_confirmatory_continual_and_rescue")
 
 
@@ -257,7 +256,6 @@ def make_fig20(v2: dict[str, Any], sa: dict[str, Any]) -> None:
     ax.legend(lns, [l.get_label() for l in lns], loc="center left", fontsize=6.0, frameon=True, facecolor="white", framealpha=0.92)
     ax.set_title("Reacher-v4 2.0× torque-damping artifact proof (top-PC ablation)", fontsize=9.0, fontweight="bold")
 
-    fig.suptitle("Cross-task delay replication, exact oblique LEACE, IBL split sensitivity & causal torque-damping audit", x=0.02, y=0.985, ha="left", fontsize=10.6, fontweight="bold", color=C_HERO)
     save_prima_fig(fig, FIGS, "fig20_delay_replication_oblique_leace_and_lmm")
 
 
