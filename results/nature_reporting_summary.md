@@ -46,6 +46,6 @@
 - `dynaplastic_full_vs_iaaft_surrogate`: Δ=0.0347, 95% CI [0.0249, 0.0446], Hedges' g=0.625, p=5.048e-09 (two-sided (paired Wilcoxon; single monkey)), q_FDR=3.533e-08, sig=True
 
 ## Reproducibility Checklist
-- Automated artifact & figure check status: **PASS** (54/54 checks passed).
+- Automated artifact & figure check status: **PASS** (61/61 checks passed).
 - Raw logs are stamped with UTC timestamp, seed, SHA-256 config hash, and code provenance.
 - Zero fabricated or manually interpolated values appear in figures, tables, or reports.

@@ -18,6 +18,7 @@ from src.algorithms.dp_cet import (
     DistributionalQuantileHead,
     compute_cascade_credit_weights,
     compute_gae,
+    compute_multibank_cascade_credit_weights,
 )
 from src.algorithms.neuromod_rnn import NeuromodulatedActorCritic
 from src.algorithms.or_hp import (
@@ -26,6 +27,7 @@ from src.algorithms.or_hp import (
     ReferenceChurnBuffer,
     compute_churn_loss,
     compute_effective_rank,
+    shift_gated_churn_coef,
 )
 
 
@@ -40,6 +42,13 @@ VARIANT_NAMES = (
     "c_chain",
     "fixed_cet",
     "untrained_random_rnn",
+    # v2 confirmatory & modern comparison variants
+    "dynaplastic_v2",
+    "dynaplastic_v2_noshift",
+    "dynaplastic_v2_multibank",
+    "ppo_gamma2",
+    "c_chain_tuned",
+    "ppo_lstm",
 )
 
 
@@ -57,6 +66,8 @@ class AgentConfig:
     rollout_len: int = 64
     ppo_epochs: int = 4
     churn_coef: float = 0.1
+    shift_churn_kappa: float = 2.5
+    shift_churn_theta: float = 0.6
     l2_init_coef: float = 1e-3
     cascade_order: int = 3
     cascade_alpha_base: float = 0.08
@@ -72,20 +83,45 @@ class AgentConfig:
     extra: dict[str, Any] = field(default_factory=dict)
 
 
-def _variant_flags(variant: str) -> dict[str, bool]:
+def _variant_flags(variant: str) -> dict[str, Any]:
     if variant not in VARIANT_NAMES:
         raise ValueError(f"Unknown variant {variant!r}; expected one of {VARIANT_NAMES}")
     return {
-        "use_dp_cet": variant in ("dynaplastic_full", "wo_or_hp", "wo_lr_ncg", "fixed_cet"),
-        "dp_cet_gated": variant in ("dynaplastic_full", "wo_or_hp", "wo_lr_ncg"),
-        "use_smooth_leaky": variant in ("dynaplastic_full", "wo_dp_cet", "wo_lr_ncg"),
-        "use_or_hp_turnover": variant in ("dynaplastic_full", "wo_dp_cet", "wo_lr_ncg"),
-        "use_churn_reg": variant in ("dynaplastic_full", "wo_dp_cet", "wo_lr_ncg", "c_chain"),
-        "use_lr_ncg": variant in ("dynaplastic_full", "wo_dp_cet", "wo_or_hp"),
-        "use_distributional": variant in ("dynaplastic_full", "wo_or_hp", "wo_lr_ncg", "fixed_cet"),
+        "use_dp_cet": variant in (
+            "dynaplastic_full", "wo_or_hp", "wo_lr_ncg", "fixed_cet",
+            "dynaplastic_v2", "dynaplastic_v2_noshift", "dynaplastic_v2_multibank", "ppo_gamma2",
+        ),
+        "dp_cet_gated": variant in (
+            "dynaplastic_full", "wo_or_hp", "wo_lr_ncg",
+            "dynaplastic_v2", "dynaplastic_v2_noshift", "dynaplastic_v2_multibank",
+        ),
+        "use_multibank_cet": variant == "dynaplastic_v2_multibank",
+        "use_smooth_leaky": variant in (
+            "dynaplastic_full", "wo_dp_cet", "wo_lr_ncg",
+            "dynaplastic_v2", "dynaplastic_v2_noshift", "dynaplastic_v2_multibank",
+        ),
+        "use_or_hp_turnover": variant in (
+            "dynaplastic_full", "wo_dp_cet", "wo_lr_ncg",
+            "dynaplastic_v2", "dynaplastic_v2_noshift", "dynaplastic_v2_multibank",
+        ),
+        "use_rank_turnover": variant in ("dynaplastic_v2", "dynaplastic_v2_multibank"),
+        "use_churn_reg": variant in (
+            "dynaplastic_full", "wo_dp_cet", "wo_lr_ncg", "c_chain",
+            "dynaplastic_v2", "dynaplastic_v2_noshift", "dynaplastic_v2_multibank", "c_chain_tuned",
+        ),
+        "shift_gated_churn": variant in ("dynaplastic_v2", "dynaplastic_v2_multibank"),
+        "use_lr_ncg": variant in (
+            "dynaplastic_full", "wo_dp_cet", "wo_or_hp",
+            "dynaplastic_v2", "dynaplastic_v2_noshift", "dynaplastic_v2_multibank",
+        ),
+        "use_distributional": variant in (
+            "dynaplastic_full", "wo_or_hp", "wo_lr_ncg", "fixed_cet",
+            "dynaplastic_v2", "dynaplastic_v2_noshift", "dynaplastic_v2_multibank", "ppo_gamma2",
+        ),
         "use_cbp": variant == "continual_backprop",
         "use_l2_init": variant == "l2_init",
         "frozen": variant == "untrained_random_rnn",
+        "rnn_type": "lstm" if variant == "ppo_lstm" else "gru",
     }
 
 
@@ -103,7 +139,7 @@ def compute_matched_hidden_size(
     flags = _variant_flags(variant)
     best_h = base_hidden
     best_err = float("inf")
-    for h in range(max(16, base_hidden - 24), base_hidden + 25):
+    for h in range(max(16, base_hidden - 36), base_hidden + 25):
         m = NeuromodulatedActorCritic(
             obs_dim=obs_dim,
             act_dim=act_dim,
@@ -114,6 +150,7 @@ def compute_matched_hidden_size(
             ncg_rank=ncg_rank,
             use_distributional_critic=flags["use_distributional"],
             n_quantiles=n_quantiles,
+            rnn_type=flags["rnn_type"],
         )
         n_p = m.count_parameters()
         err = abs(n_p - target_params)
@@ -170,6 +207,7 @@ class DynaPlasticAgent:
             ncg_rank=self.cfg.ncg_rank,
             use_distributional_critic=self.flags["use_distributional"],
             n_quantiles=self.cfg.n_quantiles,
+            rnn_type=self.flags["rnn_type"],
         )
 
         # Save initial parameters for L2-Init baseline
@@ -240,6 +278,7 @@ class DynaPlasticAgent:
         deterministic: bool = False,
         lesion_context_mask: torch.Tensor | None = None,
         lesion_recurrent_mask: torch.Tensor | None = None,
+        lstm_c: torch.Tensor | None = None,
     ) -> tuple[np.ndarray, dict[str, torch.Tensor]]:
         obs_t = torch.as_tensor(obs, dtype=torch.float32)
         if obs_t.ndim == 1:
@@ -250,6 +289,7 @@ class DynaPlasticAgent:
             context,
             lesion_context_mask=lesion_context_mask,
             lesion_recurrent_mask=lesion_recurrent_mask,
+            lstm_c=lstm_c,
         )
         action, log_prob, entropy = self._dist_and_sample(out["policy_out"], deterministic=deterministic)
         out["action"] = action
@@ -294,16 +334,30 @@ class DynaPlasticAgent:
         T, B, _ = obs.shape
 
         if self.flags["use_dp_cet"]:
-            advantages, returns = compute_cascade_credit_weights(
-                rewards=rewards,
-                values=old_values,
-                next_value=next_value,
-                dones=dones,
-                gamma=self.cfg.gamma,
-                order=self.cfg.cascade_order,
-                alpha_seq=alpha_seq,
-                salience_seq=salience_seq,
-            )
+            if self.flags["use_multibank_cet"]:
+                surp_seq = rollout.get("surprise_seq")
+                advantages, returns = compute_multibank_cascade_credit_weights(
+                    rewards=rewards,
+                    values=old_values,
+                    next_value=next_value,
+                    dones=dones,
+                    gamma=self.cfg.gamma,
+                    alpha_seq=alpha_seq,
+                    salience_seq=salience_seq,
+                    surprise_seq=surp_seq,
+                    orders=(1, 2, 3),
+                )
+            else:
+                advantages, returns = compute_cascade_credit_weights(
+                    rewards=rewards,
+                    values=old_values,
+                    next_value=next_value,
+                    dones=dones,
+                    gamma=self.cfg.gamma,
+                    order=self.cfg.cascade_order,
+                    alpha_seq=alpha_seq,
+                    salience_seq=salience_seq,
+                )
         else:
             advantages, returns = compute_gae(
                 rewards=rewards,
@@ -312,6 +366,22 @@ class DynaPlasticAgent:
                 dones=dones,
                 gamma=self.cfg.gamma,
                 gae_lambda=self.cfg.gae_lambda,
+            )
+
+        # Compute effective churn coefficient (static vs shift-gated by rollout RPE surprise)
+        eff_churn_coef = float(self.cfg.churn_coef)
+        if self.flags["shift_gated_churn"]:
+            surp_seq = rollout.get("surprise_seq")
+            if surp_seq is not None:
+                mean_surp = float(surp_seq.detach().mean().item())
+            else:
+                td_abs = (rewards + self.cfg.gamma * torch.cat([old_values[1:], next_value.unsqueeze(0)], dim=0) * (1.0 - dones) - old_values).abs()
+                mean_surp = float(td_abs.mean().item())
+            eff_churn_coef = shift_gated_churn_coef(
+                base_coef=self.cfg.churn_coef,
+                mean_surprise=mean_surp,
+                kappa_shift=self.cfg.shift_churn_kappa,
+                theta_shift=self.cfg.shift_churn_theta,
             )
 
         adv_norm = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
@@ -331,13 +401,14 @@ class DynaPlasticAgent:
 
         for _ in range(self.cfg.ppo_epochs):
             h = init_h.detach()
+            c_cell = torch.zeros_like(h)
             ctx = init_ctx.detach()
             policy_outs = []
             values = []
             quantiles_list = []
             enc_list = []
             for t in range(T):
-                out = self.model.forward_step(obs[t], h, ctx)
+                out = self.model.forward_step(obs[t], h, ctx, lstm_c=c_cell)
                 policy_outs.append(out["policy_out"])
                 values.append(out["value"])
                 quantiles_list.append(out["quantiles"])
@@ -345,6 +416,7 @@ class DynaPlasticAgent:
                 # Detach hidden state strictly across done episodes (zero cross-episode leak)
                 done_m = dones[t].view(-1, 1)
                 h = out["h_next"] * (1.0 - done_m)
+                c_cell = out["c_next"] * (1.0 - done_m)
                 v_next_est = next_value if t == T - 1 else old_values[t + 1]
                 rpe = rewards[t] + self.cfg.gamma * v_next_est * (1.0 - dones[t]) - old_values[t]
                 unc = out["quantiles"].std(dim=-1) if self.flags["use_distributional"] else rpe.abs()
@@ -387,7 +459,7 @@ class DynaPlasticAgent:
                     ref_values=r_vals,
                     is_discrete=self.is_discrete,
                 )
-                loss = loss + self.cfg.churn_coef * c_loss
+                loss = loss + eff_churn_coef * c_loss
                 churn_v += float(c_loss.item())
 
             self.optimizer.zero_grad(set_to_none=True)
@@ -407,22 +479,25 @@ class DynaPlasticAgent:
         # Note: GRUCell weight_ih has shape [3*H, H] — wrap as proxy outgoing Linear for exact zero-shock reset
         # Zeroing the input-column idx across all 3 GRU gates guarantees ZERO change in GRU output for reset unit idx!
         class _GRUOutgoingProxy:
-            def __init__(self, gru_cell: nn.GRUCell) -> None:
-                self.weight = gru_cell.weight_ih
-                self.bias = gru_cell.bias_ih
+            def __init__(self, cell: nn.GRUCell | nn.LSTMCell) -> None:
+                self.weight = cell.weight_ih
+                self.bias = cell.bias_ih
 
         turnovers = 0
+        rec_cell = self.model.gru if self.model.gru is not None else self.model.lstm
+        assert rec_cell is not None
         if self.flags["use_or_hp_turnover"]:
             selected = self.readiness_tracker.maybe_turnover(
                 incoming_layer=self.model.encoder,
-                outgoing_layers=[_GRUOutgoingProxy(self.model.gru)],  # type: ignore[list-item]
+                outgoing_layers=[_GRUOutgoingProxy(rec_cell)],  # type: ignore[list-item]
                 generator=self.rng,
+                rank_aware=bool(self.flags["use_rank_turnover"]),
             )
             turnovers = len(selected)
         elif self.flags["use_cbp"] and last_enc is not None:
             selected = self.cbp_tracker.step_and_maybe_replace(
                 incoming_layer=self.model.encoder,
-                outgoing_layers=[_GRUOutgoingProxy(self.model.gru)],  # type: ignore[list-item]
+                outgoing_layers=[_GRUOutgoingProxy(rec_cell)],  # type: ignore[list-item]
                 activations=last_enc,
                 generator=self.rng,
             )
@@ -453,6 +528,7 @@ class DynaPlasticAgent:
             "value_loss": val_loss_v / n_ep,
             "entropy": ent_v / n_ep,
             "churn": self.last_policy_churn,
+            "eff_churn_coef": float(eff_churn_coef),
             "readiness": snap.mean_readiness,
             "min_readiness": snap.min_readiness,
             "low_readiness_frac": snap.low_readiness_frac,

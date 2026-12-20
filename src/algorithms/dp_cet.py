@@ -271,6 +271,52 @@ def compute_cascade_credit_weights(
     return advantages, returns
 
 
+def compute_multibank_cascade_credit_weights(
+    rewards: torch.Tensor,
+    values: torch.Tensor,
+    next_value: torch.Tensor,
+    dones: torch.Tensor,
+    gamma: float,
+    alpha_seq: torch.Tensor,
+    salience_seq: torch.Tensor,
+    surprise_seq: torch.Tensor | None = None,
+    orders: tuple[int, ...] = (1, 2, 3),
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Convex soft-gated multi-bank Gamma cascade over orders (e.g., n in {1, 2, 3}).
+
+    Each order bank contributes a causal Gamma-weighted advantage; local RPE surprise
+    softly routes weight toward shorter traces (n=1) during sharp surprises and longer
+    delayed-peak Gamma cascades (n=2, 3) during sustained low-surprise credit horizons.
+    """
+    T, B = rewards.shape
+    bank_advs = []
+    for ord_n in orders:
+        adv_k, _ = compute_cascade_credit_weights(
+            rewards=rewards,
+            values=values,
+            next_value=next_value,
+            dones=dones,
+            gamma=gamma,
+            order=int(ord_n),
+            alpha_seq=alpha_seq,
+            salience_seq=salience_seq,
+        )
+        bank_advs.append(adv_k)
+    stacked = torch.stack(bank_advs, dim=-1)  # [T, B, K]
+    if surprise_seq is None:
+        weights = torch.full((T, B, len(orders)), 1.0 / len(orders), dtype=rewards.dtype, device=rewards.device)
+    else:
+        # Center preferred order smoothly: high surprise -> near n=1, low/mod surprise -> near n=2/3
+        s = surprise_seq.detach().clamp(0.0, 5.0)
+        pref = 2.2 - 0.55 * torch.tanh(s - 0.8)  # maps roughly [1.65, 2.75]
+        ord_t = torch.tensor([float(o) for o in orders], dtype=rewards.dtype, device=rewards.device).view(1, 1, -1)
+        logits = -1.8 * (ord_t - pref.unsqueeze(-1)).pow(2)
+        weights = torch.softmax(logits, dim=-1)
+    advantages = (stacked * weights).sum(dim=-1)
+    returns = advantages + values
+    return advantages, returns
+
+
 def compute_gae(
     rewards: torch.Tensor,
     values: torch.Tensor,

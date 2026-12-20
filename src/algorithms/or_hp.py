@@ -120,6 +120,22 @@ def compute_churn_loss(
     return policy_churn + value_coef * value_churn
 
 
+def shift_gated_churn_coef(
+    base_coef: float,
+    mean_surprise: float,
+    kappa_shift: float = 2.5,
+    theta_shift: float = 0.6,
+) -> float:
+    """Adaptive surprise/shift-gated churn penalty (DynaPlastic-RL v2).
+
+    Preserves stabilizing churn regularization during stationary intervals
+    (mean_surprise <= theta_shift) and decays anchoring exponentially when
+    dendritic-plateau RPE surprise spikes at a rule reversal.
+    """
+    excess = max(0.0, float(mean_surprise) - float(theta_shift))
+    return float(base_coef) * math.exp(-float(kappa_shift) * excess)
+
+
 @dataclass
 class ReadinessSnapshot:
     mean_readiness: float
@@ -177,6 +193,7 @@ class OptimizationReadinessTracker:
         self.ema_grad_mean = torch.zeros(self.num_units, dtype=torch.float32)
         self.ages = torch.zeros(self.num_units, dtype=torch.int64)
         self.last_activations: torch.Tensor | None = None
+        self.ema_eff_rank: float | None = None
         self.total_turnovers = 0
         self.step_count = 0
 
@@ -217,6 +234,10 @@ class OptimizationReadinessTracker:
                 act_cpu = act_cpu.reshape(-1, act_cpu.shape[-1])
             self.last_activations = act_cpu
             eff_rank = compute_effective_rank(act_cpu)
+            if self.ema_eff_rank is None:
+                self.ema_eff_rank = eff_rank
+            else:
+                self.ema_eff_rank = 0.90 * self.ema_eff_rank + 0.10 * eff_rank
             dead_frac = float((act_cpu.abs().mean(dim=0) < 1e-4).float().mean().item())
 
         thresh = float(torch.quantile(self.readiness, self.adaptive_quantile).item())
@@ -237,13 +258,10 @@ class OptimizationReadinessTracker:
         incoming_layer: nn.Linear,
         outgoing_layers: list[nn.Linear],
         generator: torch.Generator | None = None,
+        rank_aware: bool = False,
+        rank_drop_frac: float = 0.08,
     ) -> list[int]:
-        """Selectively reinitialize mature low-readiness units with ZERO output shock.
-
-        Incoming weights and bias are re-drawn (Kaiming uniform), while ALL
-        outgoing weights from the reset unit columns are set to 0 so the
-        instantaneous forward-pass output before and after reset is identical.
-        """
+        """Selectively reinitialize mature low-readiness (or rank-drop-triggered) units with bias-preserving reset."""
         if not hasattr(self, "readiness") or self.step_count < self.maturity_threshold:
             return []
 
@@ -251,17 +269,32 @@ class OptimizationReadinessTracker:
         if int(eligible.sum().item()) == 0:
             return []
 
-        # Adaptive threshold based on readiness distribution
-        thresh = min(0.25, float(torch.quantile(self.readiness, self.adaptive_quantile).item()))
-        low_mask = eligible & (self.readiness <= thresh)
-        candidates = torch.where(low_mask)[0]
-        if candidates.numel() == 0:
-            return []
-
-        max_replace = max(1, int(round(self.replacement_rate * self.num_units)))
-        scores = self.readiness[candidates]
-        order = torch.argsort(scores)[:max_replace]
-        selected = candidates[order].tolist()
+        if rank_aware:
+            # Trigger turnover only when effective rank has measurably dropped below its running EMA
+            # (or falls critically low < 2.0), decoupling homeostasis from null gradient-EMA readiness.
+            if self.last_activations is None or self.ema_eff_rank is None:
+                return []
+            curr_rank = compute_effective_rank(self.last_activations)
+            dropped = curr_rank < (1.0 - float(rank_drop_frac)) * self.ema_eff_rank
+            if not (dropped or curr_rank < 2.0):
+                return []
+            # Select lowest-variance (most redundant/saturated) eligible units to restore spectral rank
+            unit_std = self.last_activations.std(dim=0)
+            elig_idx = torch.where(eligible)[0]
+            max_replace = max(1, int(round(self.replacement_rate * self.num_units)))
+            order = torch.argsort(unit_std[elig_idx])[:max_replace]
+            selected = elig_idx[order].tolist()
+        else:
+            # Adaptive threshold based on readiness distribution
+            thresh = min(0.25, float(torch.quantile(self.readiness, self.adaptive_quantile).item()))
+            low_mask = eligible & (self.readiness <= thresh)
+            candidates = torch.where(low_mask)[0]
+            if candidates.numel() == 0:
+                return []
+            max_replace = max(1, int(round(self.replacement_rate * self.num_units)))
+            scores = self.readiness[candidates]
+            order = torch.argsort(scores)[:max_replace]
+            selected = candidates[order].tolist()
 
         # Zero incoming gradient contribution from newly drawn weights while optionally
         # compensating outgoing bias by mean activation of the replaced unit (bias-preserving turnover).

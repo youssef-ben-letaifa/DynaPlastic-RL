@@ -1,0 +1,51 @@
+{
+  "protocol_id": "dynaplastic_rl_v2_confirmatory_2026_12_20",
+  "preregistered_utc": "2026-12-20T12:40:00Z",
+  "status": "PRE_REGISTERED_BEFORE_EXECUTION",
+  "primary_hypotheses": [
+    {
+      "id": "H1_shift_gated_rescue",
+      "claim": "On 48-rollout PerceptualDecisionMaking-v0 reversals (exact same seeds 0..5, entropy_coef=0.04), dynaplastic_v2 (n=2 DP-CET + shift-gated churn + rank-aware turnover) achieves higher final-quarter return and higher effective rank than v1 dynaplastic_full (static churn=0.1, n=3).",
+      "metric": "mean_final_q_return & mean_final_eff_rank",
+      "comparator": "dynaplastic_full (v1)"
+    },
+    {
+      "id": "H2_gamma_vs_homeostasis_isolation",
+      "claim": "On the exact same 6-task continual RL suite (seeds 0..9, matched ~60k params), ppo_gamma2 (PPO-GRU + order-2 Gamma CET only, zero churn) and dynaplastic_v2 both improve pooled 6-task IQM over dynaplastic_full (v1) and ppo_gru.",
+      "metric": "rliable 6-task IQM (50,000 stratified bootstrap reps)",
+      "comparator": "dynaplastic_full (v1), fixed_cet, ppo_gru, c_chain_tuned (0.01), ppo_lstm"
+    },
+    {
+      "id": "H3_cross_task_delay_replication",
+      "claim": "Order-2 Gamma cascade (n=2) replicates its T=250 closed-loop advantage over exponential traces (n=1) on a second cognitive task (DelayComparison-v0, seeds 0..5), and soft-gated multi-bank CET (n in {1,2,3}) achieves competitive performance across all delays T in {10,50,100,250}.",
+      "metric": "mean_final_q_return at T=250",
+      "comparator": "n=1 exponential trace"
+    },
+    {
+      "id": "H4_oblique_leace_and_lmm_fix",
+      "claim": "Exact whitening-aware oblique LEACE (Belrose et al., 2023) yields exact zero subject-feature cross-covariance (||Sigma_XZ||_inf < 1e-8) and reveals whether task-variance collapse differs from orthogonal mean-subspace erasure. Corrected LMM on 3-seed per-mouse means separates random-effect variance ratio from fixed effects and reports true sigma_u2, sigma_e2, and ICC.",
+      "metric": "oblique_leace_retained_task_ratio & ICC",
+      "comparator": "orthogonal mean-subspace erasure & legacy seed-0 LMM"
+    },
+    {
+      "id": "H5_torque_damping_lesion_check",
+      "claim": "On Reacher-v4 (2.0x mass shift), apparent return improvement under 100% top-recurrent/top-PC silencing is accompanied by a systematic reduction in squared action torque ||a||^2 (control-penalty damping / disinhibition rather than beneficial removal of harmful units).",
+      "metric": "shifted_return vs mean_action_sq_norm across 0%-100% ablation",
+      "comparator": "unlesioned baseline (0%)"
+    }
+  ],
+  "locked_seeds": {
+    "v2_6task_continual": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "v2_deep_rescue": [0, 1, 2, 3, 4, 5],
+    "v2_delay_replication": [0, 1, 2, 3, 4, 5]
+  },
+  "locked_hyperparams": {
+    "lr": 0.0003,
+    "shift_churn_lambda0": 0.05,
+    "shift_churn_kappa": 2.5,
+    "shift_churn_theta": 0.6,
+    "c_chain_tuned_coef": 0.01,
+    "dynaplastic_v2_cascade_order": 2,
+    "multibank_orders": [1, 2, 3]
+  }
+}

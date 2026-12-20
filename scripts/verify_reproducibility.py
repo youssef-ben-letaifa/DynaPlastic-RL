@@ -39,6 +39,9 @@ def main() -> None:
         "metrics/upgrade_experiments_summary.json",
         "metrics/per_task_summary.csv",
         "metrics/real_anatomy_and_spatiotemporal.json",
+        "v2_preregistration.json",
+        "metrics/v2_confirmatory_summary.json",
+        "metrics/v2_stats_and_leace_audit.json",
     ]
     for rel in required_json:
         _check_exists(RESULTS / rel, f"artifact:{rel}", checks)
@@ -62,6 +65,8 @@ def main() -> None:
         "fig16_ibl_allen_ccf_anatomy",
         "fig17_mcmaze_spatial_temporal_alignment",
         "fig18_universal_leaderboards_and_polar_ranks",
+        "fig19_v2_confirmatory_continual_and_rescue",
+        "fig20_delay_replication_oblique_leace_and_lmm",
     ]
     for stem in required_figs:
         _check_exists(FIGS / f"{stem}.pdf", f"figure_pdf:{stem}", checks)

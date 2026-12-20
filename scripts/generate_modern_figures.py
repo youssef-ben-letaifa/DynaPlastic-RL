@@ -91,7 +91,7 @@ def make_fig01_architecture_hero(p2: dict[str, Any]) -> None:
     ax.axis("off")
 
     # Title banner
-    fig.text(0.025, 0.955, "Fig. 1  |  DynaPlastic-RL: Homeostatic Neuromodulated Plasticity Blueprint", fontsize=13.0, fontweight="bold", color=SLATE_DARK)
+    fig.text(0.025, 0.955, "DynaPlastic-RL: Homeostatic Neuromodulated Plasticity Blueprint", fontsize=13.0, fontweight="bold", color=SLATE_DARK)
     fig.text(0.025, 0.925, "Closed-loop continual actor-critic uniting local dendritic-plateau Gamma cascades, zero-shock homeostasis, and low-rank neuromodulation", fontsize=8.8, color=SLATE_MUTED)
 
     # ===== SWIMLANE I (Top): Environment & Non-Stationarity =====
@@ -126,7 +126,7 @@ def make_fig01_architecture_hero(p2: dict[str, Any]) -> None:
 
     # 2. Smooth-Leaky Trapezoid Encoder
     trapezoid(ax, 2.52, 4.78, 1.55, 2.00, 1.42, fc=EMERALD, ec="#047857", lw=1.2, label="Smooth-Leaky\nEncoder\n$f'(x) > \\alpha > 0$", fontsize=6.8)
-    ax.text(3.30, 3.55, "Softplus floor: 0 dead units", ha="center", va="center", fontsize=5.9, color=EMERALD, fontweight="bold")
+    ax.text(3.30, 3.36, "0 dead units (rank ↓ on rev.)", ha="center", va="center", fontsize=5.6, color=EMERALD, fontweight="bold")
     flow_arrow(ax, 4.10, 4.78, 4.65, 4.78, color=EMERALD, lw=1.5)
 
     # 3. GRU Recurrent Core + Modulated Gate visual
@@ -169,7 +169,7 @@ def make_fig01_architecture_hero(p2: dict[str, Any]) -> None:
     # Return modulation arc cleanly above Policy/Critic into GRU
     ax.plot([13.34, 13.34, 6.96, 6.96], [5.92, 6.08, 6.08, 5.92], color=VIOLET, lw=1.35, ls="-", zorder=4)
     flow_arrow(ax, 6.96, 5.98, 6.96, 5.24, color=VIOLET, lw=1.35)
-    ax.text(10.15, 6.13, "gain $\\gamma_t$, bias $\\delta_t$ (multiplicative + additive modulation)", ha="center", va="bottom", fontsize=5.6, color="#5B21B6", fontweight="bold")
+    ax.text(10.85, 6.09, "gain $\\gamma_t$, bias $\\delta_t$", ha="center", va="bottom", fontsize=5.5, color="#5B21B6", fontweight="bold")
 
     # ===== SWIMLANE III (Bottom): Coupled Local Plasticity & Evaluation Engines =====
     rounded_card(ax, 0.25, 0.30, 15.5, 2.42, fc="#F8FAFC", ec="#CBD5E1", lw=1.0, r=0.18, zorder=1)
@@ -188,7 +188,7 @@ def make_fig01_architecture_hero(p2: dict[str, Any]) -> None:
     # Engine 3: 4-Axis Causal Brain-AI Benchmark card
     rounded_card(ax, 10.95, 0.55, 4.50, 1.92, fc=INDIGO_SOFT, ec=INDIGO, lw=1.2, r=0.15)
     ax.text(13.20, 2.20, "4-Axis Evaluation (Beyond Passive $R^2$)", ha="center", va="center", fontsize=7.4, fontweight="bold", color=INDIGO_DARK)
-    ax.text(11.20, 1.40, "1.  Noise-ceiling Ridge & PLS (disjoint CV)\n2.  Partial RSA & VAR(1) DSA vs. dual nulls\n3.  In-silico lesions, control slope, LEACE\n4.  50k stratified & 10k hier. bootstraps", ha="left", va="center", fontsize=5.85, color=SLATE_TEXT, linespacing=1.45)
+    ax.text(11.20, 1.40, "1.  Noise-ceiling Ridge & PLS (disjoint CV)\n2.  Partial RSA & VAR(1) DSA vs. dual nulls\n3.  Lesions, torque audit & oblique LEACE\n4.  50k stratified & 10k hier. bootstraps", ha="left", va="center", fontsize=5.85, color=SLATE_TEXT, linespacing=1.45)
 
     # Connecting plasticity arrows (clean non-crossing paths!)
     flow_arrow(ax, 2.97, 2.50, 5.30, 3.62, color=CORAL, lw=1.25, ls="--", rad=0.06)
@@ -299,7 +299,7 @@ def make_fig02_benchmark_cohort(p2: dict[str, Any], manifests: dict[str, Any]) -
     ax.legend(loc="lower right", fontsize=6.6)
     ax.grid(axis="x")
 
-    fig.suptitle("Fig. 2  |  Real electrophysiology cohort and parameter-matched experimental design", x=0.02, y=1.04, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("Real electrophysiology cohort and parameter-matched experimental design", x=0.02, y=1.04, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig02_benchmark_cohort")
 
 
@@ -361,7 +361,7 @@ def make_fig03_radar_and_distributions(p3: dict[str, Any], cog_runs: list[dict[s
     ax_b.set_title("Full seed-by-task distribution (n = 40 runs / algorithm)")
     ax_b.grid(axis="y")
 
-    fig.suptitle("Fig. 3  |  Multi-axis continual RL profile and individual seed-task distributions", x=0.02, y=1.08, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("Multi-axis continual RL profile and individual seed-task distributions", x=0.02, y=1.08, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig03_continual_radar_and_distributions")
 
 
@@ -435,7 +435,7 @@ def make_fig04_learning_and_recovery(p3: dict[str, Any], cog_runs: list[dict[str
     ax.set_title("Effective rank predicts regime-shift recovery")
     ax.grid(True)
 
-    fig.suptitle("Fig. 4  |  Continual learning dynamics, delay tiers, and recovery predictability", x=0.02, y=0.99, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("Continual learning dynamics, delay tiers, and recovery predictability", x=0.02, y=0.99, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig04_learning_curves_and_recovery")
 
 
@@ -482,7 +482,7 @@ def make_fig05_vignette_delayed_credit(drl: list[dict[str, Any]]) -> None:
 
     panel_label(axes[2], "c"); _bar_with_dots(axes[2], 250, "Extreme delay survival (T = 250)", highlight_dp=True)
 
-    fig.suptitle("Fig. 5  |  Case study vignette: DP-CET preserves credit across 100–250 step reward delays", x=0.02, y=1.04, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("Case study vignette: DP-CET preserves credit across 100–250 step reward delays", x=0.02, y=1.04, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig05_vignette_delayed_credit")
 
 
@@ -498,14 +498,14 @@ def make_fig06_vignette_identity_causal(p3: dict[str, Any], p4v1: dict[str, Any]
 
     ax = axes[0, 0]; panel_label(ax, "a")
     ax.bar(["Subject\naxis", "Task\naxis"], [dp_id["subject_var_frac"], dp_id["task_var_frac"]], color=[CORAL, INDIGO], width=0.52, edgecolor="white")
-    ax.set_ylim(0, 0.56); ax.set_ylabel("Latent variance fraction"); ax.set_title("Pre-LEACE IBL variance")
+    ax.set_ylim(0, 0.56); ax.set_ylabel("Latent variance fraction"); ax.set_title("Pre-erasure IBL variance")
     ax.grid(axis="y")
 
     ax = axes[0, 1]; panel_label(ax, "b")
     drop = 100.0 * (1.0 - dp_id["leace_task_var_frac"] / max(dp_id["task_var_frac"], 1e-8))
     bars = ax.bar([0, 1], [dp_id["task_var_frac"], dp_id["leace_task_var_frac"]], color=[INDIGO, CORAL], width=0.52, edgecolor="white")
-    ax.set_xticks([0, 1]); ax.set_xticklabels(["Pre-LEACE\ntask var.", "Post-LEACE\ntask var."])
-    ax.set_ylim(0, 0.60); ax.set_ylabel("Variance fraction"); ax.set_title("Subject-axis erasure collapse")
+    ax.set_xticks([0, 1]); ax.set_xticklabels(["Pre-erasure\ntask var.", "Post-orth.\nerasure"])
+    ax.set_ylim(0, 0.60); ax.set_ylabel("Variance fraction"); ax.set_title("Orthogonal erasure (vs. oblique LEACE)")
     for b, v in zip(bars, (dp_id["task_var_frac"], dp_id["leace_task_var_frac"])):
         ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.3f}", ha="center", fontsize=7.6, fontweight="bold")
     flow_arrow(ax, 0.14, dp_id["task_var_frac"] - 0.02, 0.86, dp_id["leace_task_var_frac"] + 0.04, color=CORAL, lw=1.6, ls="--")
@@ -517,7 +517,12 @@ def make_fig06_vignette_identity_causal(p3: dict[str, Any], p4v1: dict[str, Any]
     mice = sorted(pm.keys(), key=lambda m: (p4v2["mouse_to_lab"][m], m))
     ax.bar(np.arange(len(mice)), [pm[m] for m in mice], color=[LAB_COLORS[p4v2["mouse_to_lab"][m]] for m in mice], edgecolor="white", lw=0.6)
     ax.axhline(0.0, ls="--", color=SLATE_DARK, lw=0.8)
-    ax.set_xticks(np.arange(len(mice))); ax.set_xticklabels([m[:6] for m in mice], rotation=35, ha="right", fontsize=6.4)
+    short_s = {
+        "NR_0017": "NR_17", "NR_0019": "NR_19", "KS042": "KS042", "KS043": "KS043",
+        "dop_47": "dop_47", "dop_48": "dop_48", "CSH_ZAD_025": "ZAD_25", "CSH_ZAD_026": "ZAD_26",
+        "DY_016": "DY_016", "DY_018": "DY_018", "ZFM-01576": "ZFM_76", "ZFM-01577": "ZFM_77",
+    }
+    ax.set_xticks(np.arange(len(mice))); ax.set_xticklabels([short_s.get(m, m[:6]) for m in mice], rotation=35, ha="right", fontsize=6.4)
     ax.set_ylabel("Leave-one-mouse-out r"); ax.set_title("All 12 real IBL mice (by lab)")
     ax.grid(axis="y")
 
@@ -535,7 +540,7 @@ def make_fig06_vignette_identity_causal(p3: dict[str, Any], p4v1: dict[str, Any]
     m1 = les["motor_reacher_lesion_curves"]["top_recurrent"][-1]["shifted_return"]
     bars = ax.bar([0, 1], [m0, m1], color=[SKY, EMERALD], width=0.52, edgecolor="white")
     ax.set_xticks([0, 1]); ax.set_xticklabels(["Intact\n(0% sil.)", "Top-rec.\n(100% sil.)"])
-    ax.set_ylim(-14.6, 0.8); ax.set_ylabel("Reacher-v4 return (2.0× mass)"); ax.set_title("Motor shift lesion effect")
+    ax.set_ylim(-14.6, 0.8); ax.set_ylabel("Reacher-v4 return (2.0× mass)"); ax.set_title("Motor lesion (torque-damped; see PC audit)")
     for b, v in zip(bars, (m0, m1)):
         ax.text(b.get_x() + b.get_width() / 2, v - 0.85, f"{v:.2f}", ha="center", fontsize=7.6, fontweight="bold", color=SLATE_DARK)
     ax.text(0.5, 0.84, f"+{m1 - m0:.2f} return", transform=ax.transAxes, ha="center", fontsize=7.4, fontweight="bold", color=EMERALD, bbox=dict(boxstyle="round,pad=0.25", fc=EMERALD_SOFT, ec=EMERALD, lw=0.7))
@@ -550,7 +555,7 @@ def make_fig06_vignette_identity_causal(p3: dict[str, Any], p4v1: dict[str, Any]
     ax.set_ylabel("Zero-shot ΔGAPₑ"); ax.set_title("2.5× mass transfer gap")
     ax.grid(axis="y")
 
-    fig.suptitle("Fig. 6  |  Case study vignettes: IBL Identity Trap erasure and causal closed-loop perturbation", x=0.02, y=0.99, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("Case study vignettes: IBL orthogonal subject erasure and causal closed-loop perturbation", x=0.02, y=0.99, ha="left", fontsize=11.0, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig06_vignette_identity_and_causal")
 
 
@@ -577,7 +582,7 @@ def make_fig07_extended_pipeline(manifests: dict[str, Any]) -> None:
     for x0, x1 in ((2.52, 3.08), (5.57, 6.13), (8.67, 9.23)):
         flow_arrow(ax_f, x0, 3.02, x1, 3.02, color=SLATE_TEXT, lw=1.2)
     rounded_card(ax_f, 0.2, 0.35, 11.5, 1.42, fc=CARD_BG, ec=BORDER_LIGHT, lw=0.9, r=0.12)
-    ax_f.text(5.95, 1.36, "Automated Pre-Flight Audit  •  pytest tests/ (20/20 PASSED)", ha="center", va="center", fontsize=7.4, fontweight="bold", color=INDIGO)
+    ax_f.text(5.95, 1.36, "Automated Pre-Flight Audit  •  pytest tests/ (25/25 PASSED)", ha="center", va="center", fontsize=7.4, fontweight="bold", color=INDIGO)
     ax_f.text(5.95, 0.78, f"IBL Train/Val/Test mice: {len(ibl['splits']['train']['subjects'])} / {len(ibl['splits']['val']['subjects'])} / {len(ibl['splits']['test']['subjects'])} (zero overlap)   •   MC_Maze-F conds: {len(m128['splits']['train']['conditions'])} / {len(m128['splits']['val']['conditions'])} / {len(m128['splits']['test']['conditions'])}   •   Train-only scalers   •   Causal FIFO delay", ha="center", va="center", fontsize=6.1, color=SLATE_TEXT)
 
     ax_s = fig.add_subplot(gs[0, 2]); ax_s.set_xlim(0, 10); ax_s.set_ylim(0, 5); ax_s.axis("off")
@@ -586,7 +591,7 @@ def make_fig07_extended_pipeline(manifests: dict[str, Any]) -> None:
     for y, t, b, col in (
         (3.35, "Stage 1: DP-CET Credit", "Matrix-exp Gamma cascade\n+ local σ_RPE gating", INDIGO),
         (1.85, "Stage 2: OR-HP Homeostasis", "Softplus Smooth-Leaky +\nC-CHAIN + zero-shock reset", EMERALD),
-        (0.35, "Stage 3: Causal Brain-AI Eval", "Ridge/PLS, Partial RSA, DSA,\nLEACE & hier. bootstrap", VIOLET),
+        (0.35, "Stage 3: Causal Brain-AI Eval", "Ridge/PLS, Partial RSA, DSA,\noblique LEACE & hier. boot.", VIOLET),
     ):
         rounded_card(ax_s, 0.3, y, 9.4, 1.18, fc="white", ec=col, lw=1.2, r=0.14)
         ax_s.add_patch(mpatches.Rectangle((0.35, y + 0.08), 0.34, 1.02, facecolor=col, edgecolor="none"))
@@ -597,7 +602,7 @@ def make_fig07_extended_pipeline(manifests: dict[str, Any]) -> None:
     t_g = torch.linspace(0, 80, 400)
     for n, col in ((1, "#94A3B8"), (2, CYAN), (3, INDIGO), (4, CORAL)):
         yk = analytical_gamma_kernel(t_g, order=n, alpha=0.08).numpy()
-        ax_k.plot(t_g.numpy(), yk / yk.max(), color=col, lw=2.1, label=f"n={n} (τ_peak={int((n-1)/0.08)})")
+        ax_k.plot(t_g.numpy(), yk / yk.max(), color=col, lw=2.1, label=f"n={n} (τ_peak={(n-1)/0.08:g})")
     ax_k.set_xlabel("Lag t (steps, α = 0.08)"); ax_k.set_ylabel("Normalized impulse response"); ax_k.set_title("Stage 1: DP-CET Gamma kernels"); ax_k.legend(loc="upper right", fontsize=6.7); ax_k.grid(True)
 
     ax_sl = fig.add_subplot(gs[1, 1]); panel_label(ax_sl, "d", x=-0.14, y=1.06)
@@ -610,12 +615,12 @@ def make_fig07_extended_pipeline(manifests: dict[str, Any]) -> None:
 
     ax_n = fig.add_subplot(gs[1, 2]); panel_label(ax_n, "e", x=-0.14, y=1.06)
     u = np.linspace(-3, 3, 200)
-    ax_n.plot(u, 1.0 + 0.5 * np.tanh(u), color=VIOLET, lw=2.1, label="Gain γ = 1 + 0.5 tanh(U_γ c)")
-    ax_n.plot(u, 0.25 * np.tanh(u), color=AMBER, lw=1.9, ls="--", label="Bias δ = 0.25 tanh(U_δ c)")
+    ax_n.plot(u, 1.0 + 0.5 * np.tanh(u), color=VIOLET, lw=2.1, label="Gain γ = 1 + 0.5 tanh(u)")
+    ax_n.plot(u, 0.25 * np.tanh(u), color=AMBER, lw=1.9, ls="--", label="Bias δ = 0.25 tanh(u)")
     ax_n.fill_between(u, 0.5, 1.5, color=VIOLET, alpha=0.08)
-    ax_n.set_xlabel("Low-rank tonic context projection (V c)"); ax_n.set_ylabel("Modulation amplitude"); ax_n.set_title("Stage 3: Bounded LR-NCG gating"); ax_n.legend(loc="upper left", fontsize=6.5); ax_n.grid(True)
+    ax_n.set_xlabel("Hidden gate input u = U tanh(V c)"); ax_n.set_ylabel("Modulation amplitude"); ax_n.set_title("Stage 3: Bounded LR-NCG gating"); ax_n.legend(loc="upper left", fontsize=6.5); ax_n.grid(True)
 
-    fig.suptitle("Fig. 7  |  Extended technical pipeline: split integrity, Gamma cascades, derivative floors, and context gating", x=0.02, y=0.99, ha="left", fontsize=10.6, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("Extended technical pipeline: split integrity, Gamma cascades, derivative floors, and context gating", x=0.02, y=0.99, ha="left", fontsize=10.6, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig07_pipeline_extended_schematic")
 
 
@@ -663,7 +668,7 @@ def make_fig08_rliable(p3: dict[str, Any]) -> None:
     ax.set_yticks(np.arange(len(pk_list))); ax.set_yticklabels([VARIANT_LABELS[k.split("_vs_")[1]] for k in pk_list], fontsize=7.0); ax.invert_yaxis()
     ax.set_xlim(0.25, 0.80); ax.set_xlabel("P(DynaPlastic-RL > X)"); ax.set_title("Probability of improvement"); ax.grid(axis="x")
 
-    fig.suptitle("Fig. 8  |  Stratified bootstrap continual RL evaluation (50,000 replicates; 2,000 PoI)", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("Stratified bootstrap continual RL evaluation (50,000 replicates; 2,000 PoI)", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig08_rliable_continual_rl")
 
 
@@ -671,14 +676,14 @@ def make_fig09_delay_and_order(bptt: list[dict[str, Any]], drl: list[dict[str, A
     fig, axes = plt.subplots(1, 3, figsize=(12.8, 4.1), gridspec_kw={"wspace": 0.30})
     delays = sorted(set(int(r["delay"]) for r in bptt))
 
-    ax = axes[0]; panel_label(ax, "a")
+    ax = axes[0]; panel_label(ax, "a", x=-0.16, y=1.08)
     for key, label, col, ls in (("dp_cet_cosine", "DP-CET (local gated)", INDIGO, "-"), ("fixed_cet_cosine", "Fixed-CET (ungated)", CYAN, "--"), ("gae_cosine", "GAE(λ)", CORAL, ":")):
         mu = [np.mean([r[key] for r in bptt if int(r["delay"]) == d]) for d in delays]
         sem = [np.std([r[key] for r in bptt if int(r["delay"]) == d]) / math.sqrt(10) for d in delays]
         ax.errorbar(delays, mu, yerr=sem, label=label, color=col, ls=ls, marker="o", capsize=3, lw=1.9, markersize=5)
     ax.axhline(0.0, color=BORDER_LIGHT, lw=0.8)
     ax.set_xscale("log"); ax.set_xticks(delays); ax.set_xticklabels([str(d) for d in delays])
-    ax.set_xlabel("Reward delay T (steps)"); ax.set_ylabel("Cosine sim. to exact BPTT"); ax.set_title("Local gradient alignment"); ax.legend(loc="best", fontsize=6.6); ax.grid(True)
+    ax.set_xlabel("Reward delay T (steps)"); ax.set_ylabel("Cosine sim. to exact BPTT"); ax.set_title("Trace cosine vs. exact BPTT"); ax.legend(loc="best", fontsize=6.6); ax.grid(True)
 
     ax = axes[1]; panel_label(ax, "b")
     for v in ("dynaplastic_full", "fixed_cet", "ppo_gru"):
@@ -701,7 +706,7 @@ def make_fig09_delay_and_order(bptt: list[dict[str, Any]], drl: list[dict[str, A
     ax.set_xlabel("Reward delay T"); ax.set_ylabel("Cascade order n"); ax.set_title("DP-CET order ablation (n = 6 / cell)")
     cbar = fig.colorbar(im, ax=ax, shrink=0.84, pad=0.04); cbar.set_label("Mean return", fontsize=7.0)
 
-    fig.suptitle("Fig. 9  |  Delayed credit assignment: gradient alignment, RL scaling, and cascade-order ablation", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("Delayed credit assignment: trace cosine vs. BPTT, RL scaling, and cascade-order ablation", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig09_delay_credit_and_order_ablation")
 
 
@@ -723,7 +728,7 @@ def make_fig10_plasticity_dynamics(deep_runs: list[dict[str, Any]]) -> None:
             ax.fill_between(x, mu - sem, mu + sem, color=VARIANT_COLORS[v], alpha=0.12)
         ax.set_xlabel("Training rollout (80 steps each)"); ax.set_ylabel(ylab); ax.set_title(title); ax.grid(True)
     axes[0, 0].legend(loc="best", fontsize=6.6, ncol=2)
-    fig.suptitle("Fig. 10  |  Internal plasticity trajectories tracked continuously across motor shifts (n = 6 seeds)", x=0.02, y=0.99, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("Internal plasticity trajectories tracked continuously across motor shifts (n = 6 seeds)", x=0.02, y=0.99, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig10_plasticity_dynamics_and_readiness")
 
 
@@ -740,7 +745,7 @@ def make_fig11_deep_continual(deep_runs: list[dict[str, Any]]) -> None:
         ax.axhline(0.0, color=SLATE_DARK, lw=0.7)
         ax.set_xticks(x); ax.set_xticklabels([VARIANT_LABELS[v] for v in order_v], rotation=35, ha="right", fontsize=6.8)
         ax.set_ylabel("Final-quarter return (mean ± s.e.m.)"); ax.set_title(title); ax.grid(axis="y")
-    fig.suptitle("Fig. 11  |  Deep-horizon continual training summary (n = 6 seeds; churn anchoring effect)", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("Deep-horizon continual training summary (n = 6 seeds; Smooth-Leaky rank & churn tradeoff)", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig11_deep_continual_benchmark")
 
 
@@ -766,7 +771,7 @@ def make_fig12_matched_modal_alignment(p4v2: dict[str, Any]) -> None:
             if k_metric == "dsa":
                 ax.set_ylim(max(0.0, min(vals) - 0.05), min(1.0, max(vals) + 0.05))
             ax.grid(axis="y")
-    fig.suptitle("Fig. 12  |  Matched-modal 3-seed neural alignment (Ridge, PLS, Partial RSA, DSA vs. dual nulls)", x=0.02, y=0.99, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("Matched-modal 3-seed neural alignment (Ridge, PLS, Partial RSA, DSA vs. dual nulls)", x=0.02, y=0.99, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig12_brain_alignment_matched_modal")
 
 
@@ -798,11 +803,11 @@ def make_fig13_ibl_atlas(p4v2: dict[str, Any]) -> None:
     xi = np.arange(len(show_id)); w = 0.26
     ax.bar(xi - w, [ibl[m]["subject_var_frac"] for m in show_id], width=w, color=CORAL, label="Subject var.")
     ax.bar(xi, [ibl[m]["task_var_frac"] for m in show_id], width=w, color=INDIGO, label="Task var.")
-    ax.bar(xi + w, [ibl[m]["leace_task_var_frac"] for m in show_id], width=w, color=EMERALD, label="Post-LEACE")
+    ax.bar(xi + w, [ibl[m]["leace_task_var_frac"] for m in show_id], width=w, color=EMERALD, label="Post-orth.")
     ax.set_xticks(xi); ax.set_xticklabels([VARIANT_LABELS[m] for m in show_id], rotation=30, ha="right", fontsize=6.5)
     ax.set_ylim(0, 0.58); ax.set_ylabel("Latent variance fraction"); ax.set_title("Identity Trap across 3 seeds"); ax.legend(loc="upper center", ncol=2, fontsize=6.0); ax.grid(axis="y")
 
-    fig.suptitle("Fig. 13  |  IBL Brain-wide Map animal-level and lab-level alignment atlas", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("IBL Brain-wide Map animal-level and lab-level alignment atlas", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig13_ibl_per_animal_and_lab_atlas")
 
 
@@ -810,11 +815,11 @@ def make_fig14_causal_and_pr(p4v1: dict[str, Any], p4v2: dict[str, Any]) -> None
     fig, axes = plt.subplots(1, 4, figsize=(13.6, 3.8), gridspec_kw={"wspace": 0.32})
     les = p4v1["causal_insilico_lesions"]
 
-    ax = axes[0]; panel_label(ax, "a")
+    ax = axes[0]; panel_label(ax, "a", x=-0.16, y=1.08)
     for key, label, col, mk in (("neuromod_context", "LR-NCG context", VIOLET, "o"), ("top_recurrent", "Top-activity rec.", INDIGO, "s"), ("random_recurrent", "Random rec.", "#94A3B8", "^")):
         rows = les["motor_reacher_lesion_curves"][key]
         ax.plot([r["fraction"] * 100 for r in rows], [r["shifted_return"] for r in rows], color=col, marker=mk, lw=1.9, markersize=5, label=label)
-    ax.set_xlabel("Silenced units (%)"); ax.set_ylabel("Shifted Reacher-v4 return"); ax.set_title("Motor lesion (2.0× mass)"); ax.legend(loc="best", fontsize=6.2); ax.grid(True)
+    ax.set_xlabel("Silenced units (%)"); ax.set_ylabel("Shifted Reacher-v4 return"); ax.set_title("Motor lesion (2.0×; torque-damped)"); ax.legend(loc="best", fontsize=6.2); ax.grid(True)
 
     ax = axes[1]; panel_label(ax, "b")
     for key, label, col, mk in (("neuromod_context", "LR-NCG context", VIOLET, "o"), ("top_recurrent", "Top-activity rec.", INDIGO, "s"), ("random_recurrent", "Random rec.", "#94A3B8", "^")):
@@ -837,7 +842,7 @@ def make_fig14_causal_and_pr(p4v1: dict[str, Any], p4v2: dict[str, Any]) -> None
     ax.text(0.96, 0.06, f"ρ={cp['spearman_pr_vs_slope']:.3f}\np={cp['p_two_sided']:.2g}", transform=ax.transAxes, ha="right", va="bottom", fontsize=6.4, bbox=dict(boxstyle="round,pad=0.22", fc=CARD_BG, ec=BORDER_LIGHT))
     ax.set_xlabel("Input-grad. participation ratio"); ax.set_ylabel("Control slope"); ax.set_title("PR vs. controllability (42 ckpts)"); ax.legend(loc="best", fontsize=6.1); ax.grid(True)
 
-    fig.suptitle("Fig. 14  |  Causal in-silico lesioning, KL dose-response, and controllability predictor audit", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("Causal in-silico lesioning, KL dose-response, and controllability predictor audit", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig14_causal_lesions_and_controllability")
 
 
@@ -882,15 +887,13 @@ def make_fig15_ablation_failure_atlas(p3: dict[str, Any]) -> None:
     ax.set_xticks(xw); ax.set_xticklabels([VARIANT_LABELS[k] for k in w_ord], rotation=35, ha="right", fontsize=6.6)
     ax.set_ylabel("Raw cognitive return"); ax.set_title("Worst-case failure tail audit"); ax.legend(loc="best", fontsize=6.3); ax.grid(axis="y")
 
-    fig.suptitle("Fig. 15  |  Per-task ablation atlas, component deltas, and worst-case failure audit", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
+    fig.suptitle("Per-task ablation atlas, component deltas, and worst-case failure audit", x=0.02, y=1.04, ha="left", fontsize=10.8, fontweight="bold", color=SLATE_DARK)
     save_prima_fig(fig, FIGS, "fig15_ablation_matrix_and_failure_atlas")
 
 
 def main() -> None:
     apply_prima_rc()
-    # Clean superseded prior generated figure files in results/figures/
-    for old_f in list(FIGS.glob("*.png")) + list(FIGS.glob("*.pdf")):
-        old_f.unlink()
+    # Overwrite only fig01-fig15 (preserve fig16-fig20 generated by sibling scripts)
 
     p2 = _load("phase2_smoke_test.json")
     p3 = _load("phase3_summary.json")

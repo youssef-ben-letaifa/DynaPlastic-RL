@@ -296,14 +296,64 @@ def compute_participation_ratio(matrix: np.ndarray) -> float:
     return float((np.sum(eigs) ** 2) / denom)
 
 
+def compute_oblique_leace(
+    X_centered: np.ndarray,
+    labels: np.ndarray,
+    reg_rel: float = 1e-6,
+) -> tuple[np.ndarray, float]:
+    """Exact closed-form whitening-aware oblique LEACE projection (Belrose et al., NeurIPS 2023).
+
+    Removes all linear correlation between centered features X_c [N, D] and one-hot
+    centered concept matrix Z_c [N, S] with minimum Frobenius distortion in the
+    Sigma_XX^{-1}-metric:
+        P_LEACE = I - Sigma_XX^{1/2} (Q Q^T) Sigma_XX^{-1/2},
+    where Q is an orthonormal basis for col(Sigma_XX^{-1/2} Sigma_XZ).
+    Returns (X_erased, max_abs_cross_covariance_residual).
+    """
+    n, d = X_centered.shape
+    uniq = np.unique(labels)
+    if len(uniq) < 2 or n < 3:
+        return X_centered.copy(), 0.0
+
+    # One-hot centered concept indicators Z_c [N, S]
+    Z = np.zeros((n, len(uniq)), dtype=np.float64)
+    for j, u in enumerate(uniq):
+        Z[labels == u, j] = 1.0
+    Zc = Z - Z.mean(axis=0, keepdims=True)
+
+    # Regularized covariance Sigma_XX and cross-covariance Sigma_XZ
+    Sxx = (X_centered.T @ X_centered) / float(n)
+    Sxx = 0.5 * (Sxx + Sxx.T)
+    tr_scale = max(float(np.trace(Sxx)) / max(1, d), 1e-12)
+    Sxx_reg = Sxx + (reg_rel * tr_scale) * np.eye(d)
+    Sxz = (X_centered.T @ Zc) / float(n)
+
+    evals, evecs = np.linalg.eigh(Sxx_reg)
+    evals_cl = np.clip(evals, 1e-10 * tr_scale, None)
+    sqrt_Sxx = (evecs * np.sqrt(evals_cl)) @ evecs.T
+    inv_sqrt_Sxx = (evecs * (1.0 / np.sqrt(evals_cl))) @ evecs.T
+
+    W = inv_sqrt_Sxx @ Sxz  # [D, S]
+    u_w, s_w, _ = np.linalg.svd(W, full_matrices=False)
+    if s_w.size == 0 or s_w[0] <= 1e-12:
+        return X_centered.copy(), 0.0
+    keep = s_w > 1e-6 * s_w[0]
+    Q = u_w[:, keep]  # [D, r]
+
+    P_leace = np.eye(d) - sqrt_Sxx @ (Q @ Q.T) @ inv_sqrt_Sxx
+    X_erased = X_centered @ P_leace.T
+    cov_res = float(np.max(np.abs((X_erased.T @ Zc) / float(n))))
+    return X_erased, cov_res
+
+
 def identity_trap_decomposition(
     latents: np.ndarray,
     subject_ids: np.ndarray,
     task_labels: np.ndarray,
 ) -> dict[str, Any]:
-    """Decompose latent variance into subject-axis vs. task-axis and apply linear erasure (LEACE).
-
-    Inspired by Lin et al. (2026) Identity Trap audit.
+    """Decompose latent variance into subject-axis vs. task-axis and apply BOTH:
+      1. Orthogonal subject-mean subspace erasure (P_perp = I - B^T B)
+      2. Exact oblique whitening-aware LEACE (Belrose et al., NeurIPS 2023)
     """
     X = np.asarray(latents, dtype=np.float64)
     Xc = X - X.mean(axis=0, keepdims=True)
@@ -311,58 +361,61 @@ def identity_trap_decomposition(
     if tot_var <= 1e-12:
         return {"subject_var_frac": 0.0, "task_var_frac": 0.0, "subject_to_task_ratio": 0.0}
 
-    def _between_var(labels: np.ndarray) -> float:
+    def _between_var(mat: np.ndarray, labels: np.ndarray) -> float:
         uniq = np.unique(labels)
         if len(uniq) < 2:
             return 0.0
         ss = 0.0
         for u in uniq:
             mask = labels == u
-            mu = Xc[mask].mean(axis=0)
+            mu = mat[mask].mean(axis=0)
             ss += float(np.sum(mask)) * float(np.sum(mu**2))
-        return ss / float(Xc.shape[0])
+        return ss / float(mat.shape[0])
 
-    subj_var = _between_var(subject_ids)
-    task_var = _between_var(task_labels)
+    subj_var = _between_var(Xc, subject_ids)
+    task_var = _between_var(Xc, task_labels)
 
-    # Linear Concept Erasure (LEACE-style orthogonal projection removing subject-mean subspace)
     uniq_s = np.unique(subject_ids)
     if len(uniq_s) >= 2:
+        # 1. Orthogonal subject-mean subspace projection (P_perp = I - B^T B)
         means = np.vstack([Xc[subject_ids == u].mean(axis=0) for u in uniq_s])
-        # Compute orthonormal basis of subject-mean subspace via SVD
         _, svals, vt = np.linalg.svd(means, full_matrices=False)
         keep = svals > 1e-6 * svals[0]
         basis = vt[keep]  # [k, D]
-        X_erased = Xc - (Xc @ basis.T) @ basis
-        erased_subj_var = float(
-            sum(
-                np.sum(subject_ids == u) * np.sum(X_erased[subject_ids == u].mean(axis=0) ** 2)
-                for u in uniq_s
-            )
-            / float(Xc.shape[0])
-        )
-        erased_task_var = float(
-            sum(
-                np.sum(task_labels == u) * np.sum(X_erased[task_labels == u].mean(axis=0) ** 2)
-                for u in np.unique(task_labels)
-            )
-            / float(Xc.shape[0])
-        )
+        X_orth = Xc - (Xc @ basis.T) @ basis
+        orth_subj_var = _between_var(X_orth, subject_ids)
+        orth_task_var = _between_var(X_orth, task_labels)
+
+        # 2. Exact oblique whitening-aware LEACE (Belrose et al., NeurIPS 2023)
+        X_oblique, ob_cov_res = compute_oblique_leace(Xc, subject_ids)
+        ob_subj_var = _between_var(X_oblique, subject_ids)
+        ob_task_var = _between_var(X_oblique, task_labels)
     else:
-        X_erased = Xc
-        erased_subj_var = subj_var
-        erased_task_var = task_var
+        X_orth = Xc
+        orth_subj_var, orth_task_var = subj_var, task_var
+        X_oblique, ob_cov_res = Xc, 0.0
+        ob_subj_var, ob_task_var = subj_var, task_var
 
     return {
         "subject_var_frac": float(subj_var / tot_var),
         "task_var_frac": float(task_var / tot_var),
         "subject_to_task_ratio": float(subj_var / max(task_var, 1e-8)),
-        "leace_subject_var_frac": float(erased_subj_var / tot_var),
-        "leace_task_var_frac": float(erased_task_var / tot_var),
-        "leace_retained_task_ratio": float(erased_task_var / max(task_var, 1e-8)),
+        # Legacy keys preserve compatibility (orthogonal erasure)
+        "leace_subject_var_frac": float(orth_subj_var / tot_var),
+        "leace_task_var_frac": float(orth_task_var / tot_var),
+        "leace_retained_task_ratio": float(orth_task_var / max(task_var, 1e-8)),
+        # Explicit unambiguous orthogonal vs. exact oblique LEACE keys
+        "orthogonal_subject_var_frac": float(orth_subj_var / tot_var),
+        "orthogonal_task_var_frac": float(orth_task_var / tot_var),
+        "orthogonal_retained_task_ratio": float(orth_task_var / max(task_var, 1e-8)),
+        "oblique_leace_subject_var_frac": float(ob_subj_var / tot_var),
+        "oblique_leace_task_var_frac": float(ob_task_var / tot_var),
+        "oblique_leace_retained_task_ratio": float(ob_task_var / max(task_var, 1e-8)),
+        "oblique_leace_max_cov_residual": float(ob_cov_res),
         "n_subjects": int(len(uniq_s)),
         "n_task_conditions": int(len(np.unique(task_labels))),
-        "erased_latents": X_erased,
+        "erased_latents": X_orth,
+        "oblique_erased_latents": X_oblique,
     }
 
 
@@ -466,24 +519,31 @@ def fit_mixed_effects_comparison(
     model_labels: np.ndarray,
     animal_ids: np.ndarray,
     reference_label: str,
+    group_name: str = "animal",
 ) -> dict[str, Any]:
-    """Fit Linear Mixed-Effects Model: value ~ C(model, Treatment(ref)) + (1 | animal)."""
+    """Fit Linear Mixed-Effects Model: value ~ C(model, Treatment(ref)) + (1 | group).
+
+    Properly separates random-effect variance-ratio parameters (named 'Group Var' or
+    '<group_name> Var' by statsmodels.MixedLM) from fixed effects, and explicitly reports
+    unscaled sigma_u2 (fit.cov_re), residual sigma_e2 (fit.scale), ratio, and ICC.
+    """
     import pandas as pd
 
     df = pd.DataFrame(
         {
             "value": np.asarray(values, dtype=np.float64),
             "model": np.asarray(model_labels, dtype=str),
-            "animal": np.asarray(animal_ids, dtype=str),
+            group_name: np.asarray(animal_ids, dtype=str),
         }
     )
     try:
         formula = f"value ~ C(model, Treatment(reference='{reference_label}'))"
-        lmm = sm.MixedLM.from_formula(formula, groups="animal", data=df)
+        lmm = sm.MixedLM.from_formula(formula, groups=group_name, data=df)
         fit = lmm.fit(reml=False, method="lbfgs")
+        re_names = {"Group Var", f"{group_name} Var"}
         coefs = {}
         for k, v in fit.params.items():
-            if k == "Group Var":
+            if k in re_names or str(k).endswith(" Var"):
                 continue
             coefs[k] = {
                 "estimate": float(v),
@@ -491,13 +551,26 @@ def fit_mixed_effects_comparison(
                 "z": float(fit.tvalues.get(k, np.nan)),
                 "p_two_sided": float(fit.pvalues.get(k, np.nan)),
             }
+        sigma_u2 = float(fit.cov_re.iloc[0, 0]) if fit.cov_re.size > 0 else 0.0
+        sigma_e2 = float(fit.scale)
+        var_ratio = sigma_u2 / max(sigma_e2, 1e-18)
+        icc = sigma_u2 / max(sigma_u2 + sigma_e2, 1e-18)
         return {
             "converged": bool(fit.converged),
             "n_obs": int(len(df)),
-            "n_animals": int(df["animal"].nunique()),
+            "n_animals": int(df[group_name].nunique()),
             "reference": reference_label,
             "coefficients": coefs,
+            "random_effects": {
+                "group_col": group_name,
+                "sigma_u2": sigma_u2,
+                "sigma_u": float(np.sqrt(max(sigma_u2, 0.0))),
+                "sigma_e2": sigma_e2,
+                "sigma_e": float(np.sqrt(max(sigma_e2, 0.0))),
+                "variance_ratio_u_over_e": var_ratio,
+                "icc": icc,
+            },
             "aic": float(fit.aic) if np.isfinite(fit.aic) else None,
         }
     except Exception as exc:
-        return {"converged": False, "error": repr(exc), "n_obs": int(len(df)), "n_animals": int(df["animal"].nunique())}
+        return {"converged": False, "error": repr(exc), "n_obs": int(len(df)), "n_animals": int(df[group_name].nunique())}

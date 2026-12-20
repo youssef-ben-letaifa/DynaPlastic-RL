@@ -72,8 +72,11 @@ class NeuromodulatedActorCritic(nn.Module):
         use_distributional_critic: bool = True,
         n_quantiles: int = 17,
         tonic_ema_beta: float = 0.95,
+        rnn_type: str = "gru",
     ) -> None:
         super().__init__()
+        if rnn_type not in ("gru", "lstm"):
+            raise ValueError(f"rnn_type must be 'gru' or 'lstm', got {rnn_type!r}")
         self.obs_dim = int(obs_dim)
         self.act_dim = int(act_dim)
         self.hidden_size = int(hidden_size)
@@ -82,6 +85,7 @@ class NeuromodulatedActorCritic(nn.Module):
         self.context_dim = int(context_dim)
         self.use_distributional_critic = bool(use_distributional_critic)
         self.tonic_ema_beta = float(tonic_ema_beta)
+        self.rnn_type = rnn_type
 
         self.encoder = nn.Linear(self.obs_dim, self.hidden_size)
         self.act_fn: nn.Module = (
@@ -89,7 +93,9 @@ class NeuromodulatedActorCritic(nn.Module):
             if use_smooth_leaky
             else nn.ReLU()
         )
-        self.gru = nn.GRUCell(self.hidden_size, self.hidden_size)
+        self.gru: nn.GRUCell | None = nn.GRUCell(self.hidden_size, self.hidden_size) if rnn_type == "gru" else None
+        self.lstm: nn.LSTMCell | None = nn.LSTMCell(self.hidden_size, self.hidden_size) if rnn_type == "lstm" else None
+        self.register_buffer("_last_lstm_c", torch.zeros(1, self.hidden_size), persistent=False)
 
         if self.use_lr_ncg:
             self.ncg = LowRankNeuromodGate(context_dim=self.context_dim, hidden_size=self.hidden_size, rank=ncg_rank)
@@ -145,10 +151,19 @@ class NeuromodulatedActorCritic(nn.Module):
         context: torch.Tensor | None = None,
         lesion_context_mask: torch.Tensor | None = None,
         lesion_recurrent_mask: torch.Tensor | None = None,
+        lstm_c: torch.Tensor | None = None,
     ) -> dict[str, torch.Tensor]:
         enc_pre = self.encoder(obs)
         enc = self.act_fn(enc_pre)
-        h_raw = self.gru(enc, h)
+        if self.rnn_type == "lstm":
+            assert self.lstm is not None
+            if lstm_c is None or lstm_c.shape != h.shape:
+                lstm_c = torch.zeros_like(h)
+            h_raw, c_next = self.lstm(enc, (h, lstm_c))
+        else:
+            assert self.gru is not None
+            h_raw = self.gru(enc, h)
+            c_next = h_raw
 
         if lesion_recurrent_mask is not None:
             rm = lesion_recurrent_mask.to(device=h_raw.device, dtype=h_raw.dtype)
@@ -174,6 +189,7 @@ class NeuromodulatedActorCritic(nn.Module):
             "value": value,
             "quantiles": quantiles,
             "h_next": h_raw,
+            "c_next": c_next,
             "h_mod": h_mod,
             "enc": enc,
             "ctx_latent": ctx_latent,
