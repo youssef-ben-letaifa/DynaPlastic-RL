@@ -1,0 +1,2217 @@
+{
+  "datasets": {
+    "ibl_brainwide_subset": {
+      "dataset": "ibl_brainwide_subset",
+      "group_axis": "animal_disjoint",
+      "n_valid_samples": 1440,
+      "n_neurons": 32,
+      "n_subjects": 12,
+      "noise_ceiling": {
+        "mean_sb_r": 0.23465074646902367,
+        "median_sb_r": 0.01447819456709127,
+        "lower_ceiling_r": 0.2915196160497827,
+        "upper_ceiling_r": 0.32391068449975857,
+        "n_valid_neurons": 32
+      },
+      "models": {
+        "dynaplastic_full": {
+          "params": 60197,
+          "encoding_disjoint": {
+            "mean_r": -0.12758352641607498,
+            "median_r": -0.13216698397404902,
+            "mean_r2": -0.3996132054712406,
+            "normalized_r": -0.39388489642789193,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              -0.11096936269187278,
+              0.07948542138044624,
+              -0.11275594503815863,
+              0.03432878668310489,
+              -0.08132309743441568
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": -0.3652247196180543,
+            "median_r": -0.35749134644370384,
+            "mean_r2": -0.13687508288066721,
+            "normalized_r": -1.1275476144978063,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              0.038555594070387104,
+              0.03177227181690705,
+              0.032595210672116515,
+              0.03997018102880147,
+              0.003272387918246626
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.015253434907981674,
+            "raw_rsa_p": 0.007121642242810366,
+            "partial_rsa_spearman": -0.01118457689540739,
+            "partial_rsa_p": 0.048473156423031655,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.8324658391772916,
+            "dsa_distance": 0.16753416082270842,
+            "eigval_mae": 0.12859413617713422,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 1.5073642184331397,
+          "identity_trap": {
+            "subject_var_frac": 0.19283088445338295,
+            "task_var_frac": 0.4537494640478049,
+            "subject_to_task_ratio": 0.4249721481391484,
+            "leace_subject_var_frac": 3.7790873808708415e-31,
+            "leace_task_var_frac": 0.019546958590014075,
+            "leace_retained_task_ratio": 0.043078747500084544,
+            "n_subjects": 12,
+            "n_task_conditions": 8
+          }
+        },
+        "ppo_gru": {
+          "params": 60593,
+          "encoding_disjoint": {
+            "mean_r": -0.12621705682842177,
+            "median_r": -0.14392066443721746,
+            "mean_r2": -0.3655499671338023,
+            "normalized_r": -0.38966623476267526,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              -0.09910484855412001,
+              0.05111835271363015,
+              -0.10102259064381426,
+              0.013004048821246048,
+              -0.03791625894683756
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": -0.35826154463110155,
+            "median_r": -0.3658104651203411,
+            "mean_r2": -0.1367725098984034,
+            "normalized_r": -1.1060504076436806,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              0.039781792835376556,
+              0.03578228311173826,
+              0.026463733496800045,
+              0.039447714675736836,
+              0.005279477670838634
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.008401038210257597,
+            "raw_rsa_p": 0.13831336771524816,
+            "partial_rsa_spearman": -0.014383327122605505,
+            "partial_rsa_p": 0.01116231265524712,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.8405016896199612,
+            "dsa_distance": 0.1594983103800388,
+            "eigval_mae": 0.10998240988065434,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.7009151094735615,
+          "identity_trap": {
+            "subject_var_frac": 0.2097914555888159,
+            "task_var_frac": 0.4346136182394172,
+            "subject_to_task_ratio": 0.48270796584484227,
+            "leace_subject_var_frac": 2.8545884474025577e-31,
+            "leace_task_var_frac": 0.032236519191558725,
+            "leace_retained_task_ratio": 0.07417282348893281,
+            "n_subjects": 12,
+            "n_task_conditions": 8
+          }
+        },
+        "continual_backprop": {
+          "params": 60593,
+          "encoding_disjoint": {
+            "mean_r": -0.1337832048124357,
+            "median_r": -0.16020237244811175,
+            "mean_r2": -0.37359788920849035,
+            "normalized_r": -0.41302498254742015,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              -0.10043165314631763,
+              0.04402066205967728,
+              -0.10277437296797944,
+              0.007507765839374266,
+              -0.04286083366267733
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": -0.35723674786492754,
+            "median_r": -0.3656744807706131,
+            "mean_r2": -0.1368989359674359,
+            "normalized_r": -1.1028865825054122,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              0.036655444419662814,
+              0.03535336410296866,
+              0.027064363323892563,
+              0.0361829754773528,
+              0.0046742110452158755
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.011298600899994191,
+            "raw_rsa_p": 0.04622704908314717,
+            "partial_rsa_spearman": -0.011096046660210855,
+            "partial_rsa_p": 0.05027965410982743,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.8259253692983571,
+            "dsa_distance": 0.17407463070164286,
+            "eigval_mae": 0.12397249001747702,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.451702992615508,
+          "identity_trap": {
+            "subject_var_frac": 0.20884972781012415,
+            "task_var_frac": 0.42917900816101395,
+            "subject_to_task_ratio": 0.48662614862041564,
+            "leace_subject_var_frac": 4.911562988875139e-31,
+            "leace_task_var_frac": 0.029969274043665912,
+            "leace_retained_task_ratio": 0.06982931008690532,
+            "n_subjects": 12,
+            "n_task_conditions": 8
+          }
+        },
+        "c_chain": {
+          "params": 60593,
+          "encoding_disjoint": {
+            "mean_r": -0.12684894010162906,
+            "median_r": -0.13984182636228432,
+            "mean_r2": -0.36377862465084204,
+            "normalized_r": -0.3916170295448331,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              -0.09873800894323888,
+              0.04985731815658135,
+              -0.10111849287223593,
+              0.012705344650154911,
+              -0.03730600518398036
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": -0.35915342182917154,
+            "median_r": -0.36544498264647574,
+            "mean_r2": -0.136782933215727,
+            "normalized_r": -1.108803874079798,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              0.038712047578481505,
+              0.03453562737179202,
+              0.025931177757093384,
+              0.03943206150853659,
+              0.004441461875289553
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.01090007172546677,
+            "raw_rsa_p": 0.05447993319329142,
+            "partial_rsa_spearman": -0.011438023149484569,
+            "partial_rsa_p": 0.04360033444429778,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.8395460162914336,
+            "dsa_distance": 0.16045398370856645,
+            "eigval_mae": 0.10968935012812542,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.5290698272522776,
+          "identity_trap": {
+            "subject_var_frac": 0.20871325794722204,
+            "task_var_frac": 0.4283202158525864,
+            "subject_to_task_ratio": 0.4872832292815575,
+            "leace_subject_var_frac": 4.027892797008464e-31,
+            "leace_task_var_frac": 0.03152238652193735,
+            "leace_retained_task_ratio": 0.07359537410390712,
+            "n_subjects": 12,
+            "n_task_conditions": 8
+          }
+        },
+        "fixed_cet": {
+          "params": 59773,
+          "encoding_disjoint": {
+            "mean_r": -0.13602714096269253,
+            "median_r": -0.16923425333526287,
+            "mean_r2": -0.3752463472720744,
+            "normalized_r": -0.4199526211145836,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              -0.10235333096267521,
+              0.045814659862261436,
+              -0.10811459474241142,
+              0.011487495025225256,
+              -0.021648040744878277
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": -0.36086134980122697,
+            "median_r": -0.3682465374859555,
+            "mean_r2": -0.13668260150500955,
+            "normalized_r": -1.1140767102466358,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              0.0414422254228515,
+              0.03246624929267035,
+              0.03461247348454312,
+              0.0405991370180012,
+              0.006433998554887568
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.014987113899582757,
+            "raw_rsa_p": 0.008190586189445601,
+            "partial_rsa_spearman": -0.008639256462797791,
+            "partial_rsa_p": 0.12747650575061667,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.8454038156755688,
+            "dsa_distance": 0.15459618432443123,
+            "eigval_mae": 0.10045125053531413,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.0454072173414066,
+          "identity_trap": {
+            "subject_var_frac": 0.1863299142380875,
+            "task_var_frac": 0.4831686486566625,
+            "subject_to_task_ratio": 0.3856415658510425,
+            "leace_subject_var_frac": 3.248642121743312e-31,
+            "leace_task_var_frac": 0.03132126008181534,
+            "leace_retained_task_ratio": 0.06482469458417218,
+            "n_subjects": 12,
+            "n_task_conditions": 8
+          }
+        },
+        "wo_lr_ncg": {
+          "params": 59773,
+          "encoding_disjoint": {
+            "mean_r": -0.1341970897757186,
+            "median_r": -0.1509831325324363,
+            "mean_r2": -0.4166536982125775,
+            "normalized_r": -0.4143027575115961,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              -0.09347732923544753,
+              0.0185952521609844,
+              -0.11076272784570589,
+              0.00829645771924838,
+              -0.05782406977272654
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": -0.3671078619047422,
+            "median_r": -0.36055932858936224,
+            "mean_r2": -0.13674795900392483,
+            "normalized_r": -1.1333613847029977,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              0.04011491103084704,
+              0.030178946746956894,
+              0.036102716765271964,
+              0.03824124334314613,
+              0.0032053377501857754
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": -0.0033660160468619877,
+            "raw_rsa_p": 0.5526326667672601,
+            "partial_rsa_spearman": -0.030289402424449014,
+            "partial_rsa_p": 9.054072471220999e-08,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.8218026027644689,
+            "dsa_distance": 0.1781973972355311,
+            "eigval_mae": 0.12200677938989676,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.1425350267181504,
+          "identity_trap": {
+            "subject_var_frac": 0.18407567879992737,
+            "task_var_frac": 0.49031226331552646,
+            "subject_to_task_ratio": 0.37542540248778306,
+            "leace_subject_var_frac": 3.2881032659236162e-31,
+            "leace_task_var_frac": 0.017136518902298097,
+            "leace_retained_task_ratio": 0.03495021475991593,
+            "n_subjects": 12,
+            "n_task_conditions": 8
+          }
+        },
+        "untrained_random_rnn": {
+          "params": 60593,
+          "encoding_disjoint": {
+            "mean_r": -0.12610271798121783,
+            "median_r": -0.1390873545651214,
+            "mean_r2": -0.35994563947702385,
+            "normalized_r": -0.38931323977771354,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              -0.09640071506593059,
+              0.05159426883000228,
+              -0.1015603540376531,
+              0.014685455294902342,
+              -0.03314952659770248
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": -0.35884048390875606,
+            "median_r": -0.36688071816847095,
+            "mean_r2": -0.13674622523490665,
+            "normalized_r": -1.1078377499740164,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              0.039983745085594526,
+              0.03546235227870217,
+              0.026920890828452948,
+              0.04037754305533936,
+              0.0049886321298191205
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.010488170602124548,
+            "raw_rsa_p": 0.06426616422942147,
+            "partial_rsa_spearman": -0.011979951736753362,
+            "partial_rsa_p": 0.03455564937016861,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.8407979351581402,
+            "dsa_distance": 0.1592020648418598,
+            "eigval_mae": 0.1094115754770019,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.759758776308734,
+          "identity_trap": {
+            "subject_var_frac": 0.2120068261555811,
+            "task_var_frac": 0.44126928968466717,
+            "subject_to_task_ratio": 0.48044772457898,
+            "leace_subject_var_frac": 3.601992971877236e-31,
+            "leace_task_var_frac": 0.03236073264880287,
+            "leace_retained_task_ratio": 0.07333556493797241,
+            "n_subjects": 12,
+            "n_task_conditions": 8
+          }
+        },
+        "iaaft_surrogate": {
+          "params": 0,
+          "encoding_disjoint": {
+            "mean_r": -0.025827492435611336,
+            "median_r": -0.06053283919817111,
+            "mean_r2": -0.5386179327306935,
+            "normalized_r": -0.0797364633880442,
+            "noise_ceiling_r": 0.32391068449975857,
+            "fold_mean_rs": [
+              -0.04120984083028012,
+              0.037806749286058136,
+              -0.07983395827286577,
+              0.05283280145159241,
+              -0.16625161585345732
+            ],
+            "n_valid_neurons": 32,
+            "n_groups": 12,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.10261921106088208,
+            "raw_rsa_p": 1.2477111654546537e-73,
+            "partial_rsa_spearman": 0.09642154994621575,
+            "partial_rsa_p": 3.4945834575522505e-65,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.8970910903426114,
+            "dsa_distance": 0.10290890965738866,
+            "eigval_mae": 0.12645535615748932,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 1.5073642184331397,
+          "identity_trap": {
+            "subject_var_frac": 0.16227432848315076,
+            "task_var_frac": 0.029031097694237215,
+            "subject_to_task_ratio": 5.589672501958575,
+            "leace_subject_var_frac": 7.479197715694148e-31,
+            "leace_task_var_frac": 0.01377076224672844,
+            "leace_retained_task_ratio": 0.4743452139414621,
+            "n_subjects": 12,
+            "n_task_conditions": 8
+          }
+        }
+      },
+      "pairwise_stats_vs_dynaplastic": {
+        "dynaplastic_full_vs_ppo_gru": {
+          "mean_diff_a_minus_b": -0.0013664695876532365,
+          "bootstrap_mean_diff": -0.0013766521343799906,
+          "ci_95": [
+            -0.018631358024193453,
+            0.014680632790997163
+          ],
+          "prob_a_gt_b": 0.4401,
+          "prob_a_lt_b": 0.5599,
+          "p_two_sided": 0.8803119688031197,
+          "sidedness": "two-sided",
+          "hedges_g": -0.007646017026920438,
+          "n_animals": 11,
+          "n_sessions": 11,
+          "n_units": 32,
+          "n_reps": 10000,
+          "q_fdr_bh": 0.9433056694330567,
+          "significant_fdr_005": false
+        },
+        "dynaplastic_full_vs_continual_backprop": {
+          "mean_diff_a_minus_b": 0.0061996783963607135,
+          "bootstrap_mean_diff": 0.006179886491632427,
+          "ci_95": [
+            -0.010741816093863075,
+            0.022350984681809488
+          ],
+          "prob_a_gt_b": 0.7727,
+          "prob_a_lt_b": 0.2273,
+          "p_two_sided": 0.4547545245475452,
+          "sidedness": "two-sided",
+          "hedges_g": 0.03497318492069372,
+          "n_animals": 11,
+          "n_sessions": 11,
+          "n_units": 32,
+          "n_reps": 10000,
+          "q_fdr_bh": 0.7972202779722029,
+          "significant_fdr_005": false
+        },
+        "dynaplastic_full_vs_c_chain": {
+          "mean_diff_a_minus_b": -0.0007345863144459402,
+          "bootstrap_mean_diff": -0.0007322740206116355,
+          "ci_95": [
+            -0.017564914890153653,
+            0.01481888259936701
+          ],
+          "prob_a_gt_b": 0.4716,
+          "prob_a_lt_b": 0.5284,
+          "p_two_sided": 0.9433056694330567,
+          "sidedness": "two-sided",
+          "hedges_g": -0.004107019651542773,
+          "n_animals": 11,
+          "n_sessions": 11,
+          "n_units": 32,
+          "n_reps": 10000,
+          "q_fdr_bh": 0.9433056694330567,
+          "significant_fdr_005": false
+        },
+        "dynaplastic_full_vs_fixed_cet": {
+          "mean_diff_a_minus_b": 0.008443614546617526,
+          "bootstrap_mean_diff": 0.008482465290937671,
+          "ci_95": [
+            -0.010529053731916985,
+            0.027907995461277226
+          ],
+          "prob_a_gt_b": 0.8106,
+          "prob_a_lt_b": 0.1894,
+          "p_two_sided": 0.37896210378962103,
+          "sidedness": "two-sided",
+          "hedges_g": 0.047738328209365646,
+          "n_animals": 11,
+          "n_sessions": 11,
+          "n_units": 32,
+          "n_reps": 10000,
+          "q_fdr_bh": 0.7972202779722029,
+          "significant_fdr_005": false
+        },
+        "dynaplastic_full_vs_wo_lr_ncg": {
+          "mean_diff_a_minus_b": 0.006613563359643625,
+          "bootstrap_mean_diff": 0.006571608981695329,
+          "ci_95": [
+            -0.011528606139033773,
+            0.022936202799194904
+          ],
+          "prob_a_gt_b": 0.7723,
+          "prob_a_lt_b": 0.2277,
+          "p_two_sided": 0.45555444455554445,
+          "sidedness": "two-sided",
+          "hedges_g": 0.04011335552530094,
+          "n_animals": 11,
+          "n_sessions": 11,
+          "n_units": 32,
+          "n_reps": 10000,
+          "q_fdr_bh": 0.7972202779722029,
+          "significant_fdr_005": false
+        },
+        "dynaplastic_full_vs_untrained_random_rnn": {
+          "mean_diff_a_minus_b": -0.001480808434857142,
+          "bootstrap_mean_diff": -0.0014570137914997326,
+          "ci_95": [
+            -0.018916235274844814,
+            0.015079726022759251
+          ],
+          "prob_a_gt_b": 0.4376,
+          "prob_a_lt_b": 0.5624,
+          "p_two_sided": 0.8753124687531247,
+          "sidedness": "two-sided",
+          "hedges_g": -0.008310436371569372,
+          "n_animals": 11,
+          "n_sessions": 11,
+          "n_units": 32,
+          "n_reps": 10000,
+          "q_fdr_bh": 0.9433056694330567,
+          "significant_fdr_005": false
+        },
+        "dynaplastic_full_vs_iaaft_surrogate": {
+          "mean_diff_a_minus_b": -0.10175603398046365,
+          "bootstrap_mean_diff": -0.10108631519724258,
+          "ci_95": [
+            -0.20416800008489447,
+            -0.016116622019745345
+          ],
+          "prob_a_gt_b": 0.0064,
+          "prob_a_lt_b": 0.9936,
+          "p_two_sided": 0.012998700129987,
+          "sidedness": "two-sided",
+          "hedges_g": -0.5070280091276081,
+          "n_animals": 11,
+          "n_sessions": 11,
+          "n_units": 32,
+          "n_reps": 10000,
+          "q_fdr_bh": 0.09099090090990901,
+          "significant_fdr_005": false
+        }
+      },
+      "mixed_effects_model": {
+        "converged": true,
+        "n_obs": 256,
+        "n_animals": 11,
+        "reference": "dynaplastic_full",
+        "coefficients": {
+          "Intercept": {
+            "estimate": 7.00115315844782e-17,
+            "se": 860887.3047860533,
+            "z": 8.13248507618281e-23,
+            "p_two_sided": 1.0
+          },
+          "C(model, Treatment(reference='dynaplastic_full'))[T.c_chain]": {
+            "estimate": 0.0007345863144459508,
+            "se": 0.035131528697993346,
+            "z": 0.020909602902873654,
+            "p_two_sided": 0.9833177662908547
+          },
+          "C(model, Treatment(reference='dynaplastic_full'))[T.continual_backprop]": {
+            "estimate": -0.006199678396360722,
+            "se": 0.035131528697993346,
+            "z": -0.17647049889732916,
+            "p_two_sided": 0.8599243234182758
+          },
+          "C(model, Treatment(reference='dynaplastic_full'))[T.fixed_cet]": {
+            "estimate": -0.008443614546617531,
+            "se": 0.035131528697993346,
+            "z": -0.24034293011279684,
+            "p_two_sided": 0.8100644167304152
+          },
+          "C(model, Treatment(reference='dynaplastic_full'))[T.iaaft_surrogate]": {
+            "estimate": 0.10175603398046366,
+            "se": 0.035131528697993346,
+            "z": 2.8964305782194955,
+            "p_two_sided": 0.003774341403995966
+          },
+          "C(model, Treatment(reference='dynaplastic_full'))[T.ppo_gru]": {
+            "estimate": 0.0013664695876532545,
+            "se": 0.035131528697993346,
+            "z": 0.038895819177128636,
+            "p_two_sided": 0.968973449861728
+          },
+          "C(model, Treatment(reference='dynaplastic_full'))[T.untrained_random_rnn]": {
+            "estimate": 0.0014808084348571782,
+            "se": 0.03513152869799335,
+            "z": 0.04215041274141194,
+            "p_two_sided": 0.9663787922974667
+          },
+          "C(model, Treatment(reference='dynaplastic_full'))[T.wo_lr_ncg]": {
+            "estimate": -0.0066135633596435955,
+            "se": 0.035131528697993346,
+            "z": -0.1882515109574879,
+            "p_two_sided": 0.8506794943407001
+          },
+          "animal Var": {
+            "estimate": 0.0,
+            "se": NaN,
+            "z": NaN,
+            "p_two_sided": NaN
+          }
+        },
+        "aic": null
+      },
+      "null_control_verdicts": {
+        "beats_untrained_random_rnn": {
+          "predictivity_delta": -0.004571656650178391,
+          "predictivity_beats": false,
+          "partial_rsa_delta": 0.0007953748413459718,
+          "partial_rsa_beats": true,
+          "dsa_delta": -0.008332095980848608,
+          "dsa_beats": false,
+          "fdr_significant_predictivity": false
+        },
+        "beats_iaaft_surrogate": {
+          "predictivity_delta": -0.31414843303984774,
+          "predictivity_beats": false,
+          "partial_rsa_delta": -0.10760612684162314,
+          "partial_rsa_beats": false,
+          "dsa_delta": -0.06462525116531981,
+          "dsa_beats": false,
+          "fdr_significant_predictivity": false
+        }
+      }
+    },
+    "mcmaze_000128": {
+      "dataset": "mcmaze_000128",
+      "group_axis": "condition_disjoint",
+      "n_valid_samples": 5000,
+      "n_neurons": 182,
+      "n_subjects": 1,
+      "noise_ceiling": {
+        "mean_sb_r": 0.41089220556274153,
+        "median_sb_r": 0.42581491750373845,
+        "lower_ceiling_r": 0.506187328741835,
+        "upper_ceiling_r": 0.5624303652687055,
+        "n_valid_neurons": 180
+      },
+      "models": {
+        "dynaplastic_full": {
+          "params": 60197,
+          "encoding_disjoint": {
+            "mean_r": 0.09007513243567966,
+            "median_r": 0.07944100358718686,
+            "mean_r2": 0.005331016500380558,
+            "normalized_r": 0.1601533949765418,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.09200447438646833,
+              0.069023252931611,
+              0.09114102253697763,
+              0.08902640365495722,
+              0.11318532754453015
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.09007513243567587,
+            "median_r": 0.07944100358717808,
+            "mean_r2": 0.005331016500380037,
+            "normalized_r": 0.16015339497653505,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.09200447438646664,
+              0.06902325293160763,
+              0.09114102253697619,
+              0.08902640365495951,
+              0.11318532754452673
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.04689752315920737,
+            "raw_rsa_p": 1.252464666242885e-16,
+            "partial_rsa_spearman": -0.017053230956511956,
+            "partial_rsa_p": 0.0026238836469885114,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.5025045159627086,
+            "dsa_distance": 0.4974954840372913,
+            "eigval_mae": 0.644596851609389,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 1.6734900878442072,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.3536692515219801,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.3536692515219801,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 36
+          }
+        },
+        "ppo_gru": {
+          "params": 60593,
+          "encoding_disjoint": {
+            "mean_r": 0.09571549040841047,
+            "median_r": 0.0836640020583709,
+            "mean_r2": 0.008921952856385786,
+            "normalized_r": 0.17018193952362734,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.09557261363745029,
+              0.0707408576303406,
+              0.09140552906549282,
+              0.10542666899857887,
+              0.11738872019546906
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.09571549040841065,
+            "median_r": 0.08366400205837049,
+            "mean_r2": 0.008921952856385794,
+            "normalized_r": 0.17018193952362767,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.09557261363745019,
+              0.07074085763034056,
+              0.09140552906549336,
+              0.10542666899857918,
+              0.11738872019546882
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.06077711551574607,
+            "raw_rsa_p": 7.20523890896566e-27,
+            "partial_rsa_spearman": 0.009360487307637944,
+            "partial_rsa_p": 0.09866241091353908,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.5021993314837709,
+            "dsa_distance": 0.4978006685162291,
+            "eigval_mae": 0.6449720338605184,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 3.099799096419169,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.3190712163236879,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.3190712163236879,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 36
+          }
+        },
+        "continual_backprop": {
+          "params": 60593,
+          "encoding_disjoint": {
+            "mean_r": 0.09582395905512023,
+            "median_r": 0.08467363017584695,
+            "mean_r2": 0.009188425106603225,
+            "normalized_r": 0.17037479654808393,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.0949319712247188,
+              0.07181152462527549,
+              0.09217563384936371,
+              0.10570938033862205,
+              0.1172245760891602
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.09582395905512024,
+            "median_r": 0.08467363017584785,
+            "mean_r2": 0.009188425106603322,
+            "normalized_r": 0.17037479654808396,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.0949319712247188,
+              0.0718115246252752,
+              0.09217563384936343,
+              0.10570938033862205,
+              0.11722457608916036
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.06305904412782905,
+            "raw_rsa_p": 8.409260659889406e-29,
+            "partial_rsa_spearman": 0.012348487440112355,
+            "partial_rsa_p": 0.02936510384782031,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.5020539058003218,
+            "dsa_distance": 0.49794609419967817,
+            "eigval_mae": 0.6448992500866522,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.6594797101293235,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.31880513346940514,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.31880513346940514,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 36
+          }
+        },
+        "c_chain": {
+          "params": 60593,
+          "encoding_disjoint": {
+            "mean_r": 0.09571933457017046,
+            "median_r": 0.08430434900015227,
+            "mean_r2": 0.008955795962052348,
+            "normalized_r": 0.17018877443510683,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.09560086141105005,
+              0.07066207334378194,
+              0.09171342579723431,
+              0.10557705447315567,
+              0.11733427622127314
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.09571933457017054,
+            "median_r": 0.0843043490001509,
+            "mean_r2": 0.00895579596205243,
+            "normalized_r": 0.17018877443510697,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.09560086141105009,
+              0.07066207334378223,
+              0.09171342579723435,
+              0.10557705447315546,
+              0.11733427622127297
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.06374450444960408,
+            "raw_rsa_p": 2.139650010724012e-29,
+            "partial_rsa_spearman": 0.013383655149337821,
+            "partial_rsa_p": 0.01821626406166062,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.5020925013108161,
+            "dsa_distance": 0.49790749868918394,
+            "eigval_mae": 0.6448758127815584,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.6587342861169407,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.31809593201454583,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.31809593201454583,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 36
+          }
+        },
+        "fixed_cet": {
+          "params": 59773,
+          "encoding_disjoint": {
+            "mean_r": 0.09434096966776406,
+            "median_r": 0.08260939599847544,
+            "mean_r2": 0.009072533095928722,
+            "normalized_r": 0.1677380445536434,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.09459298172241767,
+              0.07026801359822397,
+              0.09119745289149868,
+              0.10446481974490605,
+              0.11673487249518806
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.09434096966776379,
+            "median_r": 0.08260939599847521,
+            "mean_r2": 0.009072533095928724,
+            "normalized_r": 0.1677380445536429,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.09459298172241731,
+              0.07026801359822384,
+              0.0911974528914982,
+              0.10446481974490662,
+              0.11673487249518794
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.06924636922080721,
+            "raw_rsa_p": 2.1275524983634904e-34,
+            "partial_rsa_spearman": 0.01768748459530559,
+            "partial_rsa_p": 0.001804866187898367,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.5024959174487753,
+            "dsa_distance": 0.49750408255122464,
+            "eigval_mae": 0.6460834242301047,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.571749572204315,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.36202008833978305,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.36202008833978305,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 36
+          }
+        },
+        "wo_lr_ncg": {
+          "params": 59773,
+          "encoding_disjoint": {
+            "mean_r": 0.09169075375871436,
+            "median_r": 0.08707894513505882,
+            "mean_r2": 0.006294138274016102,
+            "normalized_r": 0.16302596627212398,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.09204541852458131,
+              0.06865092634802411,
+              0.0900999989392329,
+              0.09993439165612085,
+              0.11409543943943867
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.09169075375871255,
+            "median_r": 0.08707894513504885,
+            "mean_r2": 0.006294138274015139,
+            "normalized_r": 0.16302596627212076,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.09204541852458215,
+              0.06865092634802306,
+              0.09009999893923176,
+              0.09993439165612004,
+              0.11409543943943569
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.0562020974681049,
+            "raw_rsa_p": 3.3141007868940165e-23,
+            "partial_rsa_spearman": -0.006774439777749521,
+            "partial_rsa_p": 0.2320357490659918,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.49724744989555825,
+            "dsa_distance": 0.5027525501044418,
+            "eigval_mae": 0.646354222689165,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.356122223245947,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.38064642634643653,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.38064642634643653,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 36
+          }
+        },
+        "untrained_random_rnn": {
+          "params": 60593,
+          "encoding_disjoint": {
+            "mean_r": 0.09566884310355521,
+            "median_r": 0.08267420550171911,
+            "mean_r2": 0.00892716356557647,
+            "normalized_r": 0.17009900071424605,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.09561047304077408,
+              0.07081760534692084,
+              0.09119468753022175,
+              0.10529731698505927,
+              0.11720526598702005
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.09566884310355503,
+            "median_r": 0.08267420550171957,
+            "mean_r2": 0.008927163565576404,
+            "normalized_r": 0.17009900071424575,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.09561047304077405,
+              0.07081760534692065,
+              0.09119468753022186,
+              0.10529731698505888,
+              0.11720526598701994
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.06061754525137098,
+            "raw_rsa_p": 9.776186748945781e-27,
+            "partial_rsa_spearman": 0.009569315216042346,
+            "partial_rsa_p": 0.0913697511814501,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.5019103971018978,
+            "dsa_distance": 0.4980896028981022,
+            "eigval_mae": 0.6449180069263472,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.9504161740325516,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.32089056592172877,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.32089056592172877,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 36
+          }
+        },
+        "iaaft_surrogate": {
+          "params": 0,
+          "encoding_disjoint": {
+            "mean_r": 0.018007645552440974,
+            "median_r": 0.012824965166751941,
+            "mean_r2": -0.018295689174923954,
+            "normalized_r": 0.032017555709030185,
+            "noise_ceiling_r": 0.5624303652687055,
+            "fold_mean_rs": [
+              0.019570109444705254,
+              0.021196577512843755,
+              0.026626225975908545,
+              0.02804997255210965,
+              0.027360944235514866
+            ],
+            "n_valid_neurons": 182,
+            "n_groups": 36,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.02396540665936858,
+            "raw_rsa_p": 2.352740708582241e-05,
+            "partial_rsa_spearman": 0.016318690584546113,
+            "partial_rsa_p": 0.003988561832793236,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.49842673327107456,
+            "dsa_distance": 0.5015732667289254,
+            "eigval_mae": 0.6563091360583629,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 1.6734900878442072,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.06562773402582527,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.06562773402582527,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 36
+          }
+        }
+      },
+      "pairwise_stats_vs_dynaplastic": {
+        "dynaplastic_full_vs_ppo_gru": {
+          "mean_diff_a_minus_b": -0.005640357972730835,
+          "ci_95": [
+            -0.007733451613808666,
+            -0.0035470034383717542
+          ],
+          "p_two_sided": 1.1629756515467094e-07,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": -0.08127337552247048,
+          "n_units": 182,
+          "q_fdr_bh": 2.0352073902067416e-07,
+          "significant_fdr_005": true
+        },
+        "dynaplastic_full_vs_continual_backprop": {
+          "mean_diff_a_minus_b": -0.005748826619440587,
+          "ci_95": [
+            -0.007746223141595282,
+            -0.003776292227590077
+          ],
+          "p_two_sided": 1.977513324316945e-08,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": -0.0829172144646536,
+          "n_units": 182,
+          "q_fdr_bh": 6.921296635109309e-08,
+          "significant_fdr_005": true
+        },
+        "dynaplastic_full_vs_c_chain": {
+          "mean_diff_a_minus_b": -0.005644202134490822,
+          "ci_95": [
+            -0.007753357310376951,
+            -0.0035190486873327423
+          ],
+          "p_two_sided": 9.012366209414379e-08,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": -0.08127506682919461,
+          "n_units": 182,
+          "q_fdr_bh": 2.0352073902067416e-07,
+          "significant_fdr_005": true
+        },
+        "dynaplastic_full_vs_fixed_cet": {
+          "mean_diff_a_minus_b": -0.004265837232084411,
+          "ci_95": [
+            -0.0061661883009176185,
+            -0.00242505443956211
+          ],
+          "p_two_sided": 2.6637716339852256e-05,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": -0.06097488201326498,
+          "n_units": 182,
+          "q_fdr_bh": 3.1077335729827633e-05,
+          "significant_fdr_005": true
+        },
+        "dynaplastic_full_vs_wo_lr_ncg": {
+          "mean_diff_a_minus_b": -0.0016156213230346984,
+          "ci_95": [
+            -0.003956610580627347,
+            0.0001935624003762787
+          ],
+          "p_two_sided": 0.21085611917465152,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": -0.02363050766289015,
+          "n_units": 182,
+          "q_fdr_bh": 0.21085611917465152,
+          "significant_fdr_005": false
+        },
+        "dynaplastic_full_vs_untrained_random_rnn": {
+          "mean_diff_a_minus_b": -0.005593710667875554,
+          "ci_95": [
+            -0.007695326086490467,
+            -0.0034857668235906635
+          ],
+          "p_two_sided": 1.8955758909721744e-07,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": -0.08058620019865599,
+          "n_units": 182,
+          "q_fdr_bh": 2.653806247361044e-07,
+          "significant_fdr_005": true
+        },
+        "dynaplastic_full_vs_iaaft_surrogate": {
+          "mean_diff_a_minus_b": 0.07206748688323868,
+          "ci_95": [
+            0.0631951905712907,
+            0.08124016074097672
+          ],
+          "p_two_sided": 5.663547691462019e-28,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": 1.3119072155503289,
+          "n_units": 182,
+          "q_fdr_bh": 3.9644833840234135e-27,
+          "significant_fdr_005": true
+        }
+      },
+      "mixed_effects_model": null,
+      "null_control_verdicts": {
+        "beats_untrained_random_rnn": {
+          "predictivity_delta": -0.009945605737704255,
+          "predictivity_beats": false,
+          "partial_rsa_delta": -0.0266225461725543,
+          "partial_rsa_beats": false,
+          "dsa_delta": 0.0005941188608108439,
+          "dsa_beats": true,
+          "fdr_significant_predictivity": true
+        },
+        "beats_iaaft_surrogate": {
+          "predictivity_delta": 0.1281358392675116,
+          "predictivity_beats": true,
+          "partial_rsa_delta": -0.03337192154105807,
+          "partial_rsa_beats": false,
+          "dsa_delta": 0.004077782691634058,
+          "dsa_beats": true,
+          "fdr_significant_predictivity": true
+        }
+      }
+    },
+    "mcmaze_000140": {
+      "dataset": "mcmaze_000140",
+      "group_axis": "condition_disjoint",
+      "n_valid_samples": 1875,
+      "n_neurons": 142,
+      "n_subjects": 1,
+      "noise_ceiling": {
+        "mean_sb_r": 0.5352002466135534,
+        "median_sb_r": 0.6142209954000992,
+        "lower_ceiling_r": 0.5726898403910694,
+        "upper_ceiling_r": 0.6363220448789662,
+        "n_valid_neurons": 137
+      },
+      "models": {
+        "dynaplastic_full": {
+          "params": 60197,
+          "encoding_disjoint": {
+            "mean_r": 0.05501691393080437,
+            "median_r": 0.04423696302811528,
+            "mean_r2": -0.010829644219820064,
+            "normalized_r": 0.0864608013718416,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.06966814182355556,
+              0.07219684140399207,
+              0.07379840851069959,
+              0.059365722172361295,
+              0.045311892137572696
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.05501691393080434,
+            "median_r": 0.044236963028116305,
+            "mean_r2": -0.01082964421982014,
+            "normalized_r": 0.08646080137184155,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.06966814182355566,
+              0.07219684140399217,
+              0.07379840851069955,
+              0.05936572217236128,
+              0.045311892137572835
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.06688991444894783,
+            "raw_rsa_p": 3.3178535861644864e-32,
+            "partial_rsa_spearman": 0.013027778358356343,
+            "partial_rsa_p": 0.02153890864887818,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.4372232043602703,
+            "dsa_distance": 0.5627767956397297,
+            "eigval_mae": 0.7031585719671702,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 1.8614387841479794,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.35813573626205614,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.35813573626205614,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 9
+          }
+        },
+        "ppo_gru": {
+          "params": 60593,
+          "encoding_disjoint": {
+            "mean_r": 0.06435061567345972,
+            "median_r": 0.052311911719900725,
+            "mean_r2": -0.014791447945703962,
+            "normalized_r": 0.10112900565263262,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.0833541916399359,
+              0.07498590784166011,
+              0.07391992252680055,
+              0.07161722053854498,
+              0.046723153341901566
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.06435061567345958,
+            "median_r": 0.05231191171990067,
+            "mean_r2": -0.014791447945704033,
+            "normalized_r": 0.1011290056526324,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.0833541916399358,
+              0.07498590784165994,
+              0.07391992252680038,
+              0.0716172205385445,
+              0.04672315334190142
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.060892767734676966,
+            "raw_rsa_p": 5.772779044768765e-27,
+            "partial_rsa_spearman": 0.0023574341164511814,
+            "partial_rsa_p": 0.6774912488450882,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.4349794718810336,
+            "dsa_distance": 0.5650205281189664,
+            "eigval_mae": 0.706828218554978,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.783153557736665,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.3275149307885081,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.3275149307885081,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 9
+          }
+        },
+        "continual_backprop": {
+          "params": 60593,
+          "encoding_disjoint": {
+            "mean_r": 0.06476337427831313,
+            "median_r": 0.05293085754159297,
+            "mean_r2": -0.01420371927823834,
+            "normalized_r": 0.10177766871275327,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.08268240647252835,
+              0.07373772751060394,
+              0.07393032777513664,
+              0.071304021820551,
+              0.0478987509627362
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.06476337427831312,
+            "median_r": 0.05293085754159289,
+            "mean_r2": -0.014203719278238398,
+            "normalized_r": 0.10177766871275325,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.08268240647252843,
+              0.07373772751060403,
+              0.07393032777513643,
+              0.07130402182055112,
+              0.04789875096273632
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.058648572489791786,
+            "raw_rsa_p": 3.9535265337383294e-25,
+            "partial_rsa_spearman": -0.0007732673729302188,
+            "partial_rsa_p": 0.8914920091365169,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.43682082042446013,
+            "dsa_distance": 0.5631791795755399,
+            "eigval_mae": 0.706558207852301,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.4681644879760896,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.32955068207130045,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.32955068207130045,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 9
+          }
+        },
+        "c_chain": {
+          "params": 60593,
+          "encoding_disjoint": {
+            "mean_r": 0.06466804577485516,
+            "median_r": 0.053586186246881704,
+            "mean_r2": -0.014431844405477842,
+            "normalized_r": 0.10162785698734604,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.08319328150040461,
+              0.07526058991403385,
+              0.07398279506007592,
+              0.07116578266854137,
+              0.04814470682781223
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.06466804577485499,
+            "median_r": 0.05358618624688172,
+            "mean_r2": -0.014431844405477895,
+            "normalized_r": 0.10162785698734578,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.08319328150040436,
+              0.07526058991403395,
+              0.07398279506007588,
+              0.07116578266854122,
+              0.04814470682781184
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.055256237824458765,
+            "raw_rsa_p": 1.7470100227440776e-22,
+            "partial_rsa_spearman": -0.004366698758295819,
+            "partial_rsa_p": 0.44108761921234996,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.43535231069842806,
+            "dsa_distance": 0.5646476893015719,
+            "eigval_mae": 0.706754049592901,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.514316627955943,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.32851189873740655,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.32851189873740655,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 9
+          }
+        },
+        "fixed_cet": {
+          "params": 59773,
+          "encoding_disjoint": {
+            "mean_r": 0.06691593761822369,
+            "median_r": 0.051924798909945766,
+            "mean_r2": -0.012138364311666622,
+            "normalized_r": 0.10516048934144921,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.08410915183348895,
+              0.07152996788023545,
+              0.08014567026823215,
+              0.07755933468197432,
+              0.058657320423498804
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.06691593761822355,
+            "median_r": 0.05192479890994642,
+            "mean_r2": -0.012138364311666606,
+            "normalized_r": 0.105160489341449,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.0841091518334885,
+              0.0715299678802354,
+              0.08014567026823192,
+              0.07755933468197425,
+              0.058657320423498444
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.07543392349044366,
+            "raw_rsa_p": 1.6186243935423698e-40,
+            "partial_rsa_spearman": 0.022275856697236997,
+            "partial_rsa_p": 8.484045375481037e-05,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.43767957073452224,
+            "dsa_distance": 0.5623204292654778,
+            "eigval_mae": 0.7076904453583158,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.082805081669887,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.3659166696738722,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.3659166696738722,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 9
+          }
+        },
+        "wo_lr_ncg": {
+          "params": 59773,
+          "encoding_disjoint": {
+            "mean_r": 0.05837621948782115,
+            "median_r": 0.050831951260855365,
+            "mean_r2": -0.009895425247433169,
+            "normalized_r": 0.09174005514601463,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.07658633563499002,
+              0.07009409919907518,
+              0.07205792644916426,
+              0.06674322199101725,
+              0.049819511706042194
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.05837621948782124,
+            "median_r": 0.05083195126085586,
+            "mean_r2": -0.009895425247433148,
+            "normalized_r": 0.09174005514601477,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.07658633563499022,
+              0.07009409919907536,
+              0.07205792644916437,
+              0.066743221991017,
+              0.049819511706042215
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.07318469583754841,
+            "raw_rsa_p": 3.117645316402667e-38,
+            "partial_rsa_spearman": 0.02220889532183869,
+            "partial_rsa_p": 8.91087081367173e-05,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.43669110800415467,
+            "dsa_distance": 0.5633088919958453,
+            "eigval_mae": 0.7067794208900853,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 2.152768297529893,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.39060444408909173,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.39060444408909173,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 9
+          }
+        },
+        "untrained_random_rnn": {
+          "params": 60593,
+          "encoding_disjoint": {
+            "mean_r": 0.06414762306010596,
+            "median_r": 0.05200824643368285,
+            "mean_r2": -0.014857126129708425,
+            "normalized_r": 0.10080999641039842,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.08313244670205062,
+              0.07474038594533969,
+              0.07341106537439782,
+              0.07165559573460412,
+              0.046867763262249854
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "encoding_after_leace": {
+            "mean_r": 0.06414762306010591,
+            "median_r": 0.052008246433683125,
+            "mean_r2": -0.014857126129708494,
+            "normalized_r": 0.10080999641039834,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.08313244670205057,
+              0.07474038594533966,
+              0.07341106537439798,
+              0.07165559573460402,
+              0.04686776326224971
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": 0.061743832476277564,
+            "raw_rsa_p": 1.1153759021235762e-27,
+            "partial_rsa_spearman": 0.003527897751958532,
+            "partial_rsa_p": 0.5336930170088414,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.4352216551982594,
+            "dsa_distance": 0.5647783448017406,
+            "eigval_mae": 0.7066266481883552,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 3.0733314791695756,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.32938702620117727,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.32938702620117727,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 9
+          }
+        },
+        "iaaft_surrogate": {
+          "params": 0,
+          "encoding_disjoint": {
+            "mean_r": 0.02033913584784002,
+            "median_r": 0.020402396378575625,
+            "mean_r2": -0.0224625610180384,
+            "normalized_r": 0.031963588267177975,
+            "noise_ceiling_r": 0.6363220448789662,
+            "fold_mean_rs": [
+              0.0314910180529353,
+              0.03276023264643668,
+              0.03237758702710932,
+              0.03151384560826758,
+              0.022863516460460875
+            ],
+            "n_valid_neurons": 142,
+            "n_groups": 9,
+            "n_splits": 5
+          },
+          "partial_rsa": {
+            "raw_rsa_spearman": -0.01269809985441087,
+            "raw_rsa_p": 0.025075702193746812,
+            "partial_rsa_spearman": -0.012736331120313861,
+            "partial_rsa_p": 0.024641310026010665,
+            "n_samples": 250
+          },
+          "dsa": {
+            "dsa_similarity": 0.4302053433603553,
+            "dsa_distance": 0.5697946566396447,
+            "eigval_mae": 0.7205595682420352,
+            "n_pcs": 8
+          },
+          "input_grad_participation_ratio": 1.8614387841479794,
+          "identity_trap": {
+            "subject_var_frac": 0.0,
+            "task_var_frac": 0.04309162431163941,
+            "subject_to_task_ratio": 0.0,
+            "leace_subject_var_frac": 0.0,
+            "leace_task_var_frac": 0.04309162431163941,
+            "leace_retained_task_ratio": 1.0,
+            "n_subjects": 1,
+            "n_task_conditions": 9
+          }
+        }
+      },
+      "pairwise_stats_vs_dynaplastic": {
+        "dynaplastic_full_vs_ppo_gru": {
+          "mean_diff_a_minus_b": -0.009333701742655354,
+          "ci_95": [
+            -0.013529002101169599,
+            -0.005232740107032906
+          ],
+          "p_two_sided": 8.738198082151294e-05,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": -0.1399560697177828,
+          "n_units": 142,
+          "q_fdr_bh": 0.0001223347731501181,
+          "significant_fdr_005": true
+        },
+        "dynaplastic_full_vs_continual_backprop": {
+          "mean_diff_a_minus_b": -0.009746460347508753,
+          "ci_95": [
+            -0.013826036497931016,
+            -0.005658445927069311
+          ],
+          "p_two_sided": 1.474123173277284e-05,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": -0.14630433669988135,
+          "n_units": 142,
+          "q_fdr_bh": 3.439620737646996e-05,
+          "significant_fdr_005": true
+        },
+        "dynaplastic_full_vs_c_chain": {
+          "mean_diff_a_minus_b": -0.009651131844050798,
+          "ci_95": [
+            -0.013844681999356127,
+            -0.005547948324279502
+          ],
+          "p_two_sided": 5.3617134208681446e-05,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": -0.1447413646490391,
+          "n_units": 142,
+          "q_fdr_bh": 9.382998486519253e-05,
+          "significant_fdr_005": true
+        },
+        "dynaplastic_full_vs_fixed_cet": {
+          "mean_diff_a_minus_b": -0.01189902368741931,
+          "ci_95": [
+            -0.01570767007430793,
+            -0.00822728123979544
+          ],
+          "p_two_sided": 6.454774729735057e-08,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": -0.17815941368747198,
+          "n_units": 142,
+          "q_fdr_bh": 2.25917115540727e-07,
+          "significant_fdr_005": true
+        },
+        "dynaplastic_full_vs_wo_lr_ncg": {
+          "mean_diff_a_minus_b": -0.0033593055570167786,
+          "ci_95": [
+            -0.005733504503163446,
+            -0.0010325052292811969
+          ],
+          "p_two_sided": 0.002675727788465113,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": -0.0515239893853091,
+          "n_units": 142,
+          "q_fdr_bh": 0.002675727788465113,
+          "significant_fdr_005": true
+        },
+        "dynaplastic_full_vs_untrained_random_rnn": {
+          "mean_diff_a_minus_b": -0.00913070912930158,
+          "ci_95": [
+            -0.01332895317765541,
+            -0.00503087081765717
+          ],
+          "p_two_sided": 0.00013603691889808137,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": -0.13669530854570383,
+          "n_units": 142,
+          "q_fdr_bh": 0.00015870973871442827,
+          "significant_fdr_005": true
+        },
+        "dynaplastic_full_vs_iaaft_surrogate": {
+          "mean_diff_a_minus_b": 0.03467777808296435,
+          "ci_95": [
+            0.024915214784130967,
+            0.04463714661893193
+          ],
+          "p_two_sided": 5.047677764833514e-09,
+          "sidedness": "two-sided (paired Wilcoxon; single monkey)",
+          "hedges_g": 0.6253572722529787,
+          "n_units": 142,
+          "q_fdr_bh": 3.5333744353834595e-08,
+          "significant_fdr_005": true
+        }
+      },
+      "mixed_effects_model": null,
+      "null_control_verdicts": {
+        "beats_untrained_random_rnn": {
+          "predictivity_delta": -0.01434919503855682,
+          "predictivity_beats": false,
+          "partial_rsa_delta": 0.009499880606397811,
+          "partial_rsa_beats": true,
+          "dsa_delta": 0.002001549162010896,
+          "dsa_beats": true,
+          "fdr_significant_predictivity": true
+        },
+        "beats_iaaft_surrogate": {
+          "predictivity_delta": 0.05449721310466363,
+          "predictivity_beats": true,
+          "partial_rsa_delta": 0.025764109478670204,
+          "partial_rsa_beats": true,
+          "dsa_delta": 0.007017860999914971,
+          "dsa_beats": true,
+          "fdr_significant_predictivity": true
+        }
+      }
+    }
+  },
+  "causal_insilico_lesions": {
+    "lesion_rank_count": 8,
+    "cognitive_greedy_note": "Under short training (20 rollouts), PerceptualDecisionMaking-v0 exhibits conservative fixation collapse under greedy argmax (action 0 yields 0.0 vs -0.1 early penalty); stochastic switch returns and exact policy KL divergence are reported alongside.",
+    "lesion_curves": {
+      "neuromod_context": [
+        {
+          "fraction": 0.0,
+          "baseline_return": 0.0,
+          "switch_return": 0.44999999999999996,
+          "baseline_policy_kl": -2.1312865605693786e-09,
+          "switch_policy_kl": 2.503303964118686e-10
+        },
+        {
+          "fraction": 0.25,
+          "baseline_return": 0.0,
+          "switch_return": 0.325,
+          "baseline_policy_kl": 5.500784754985944e-07,
+          "switch_policy_kl": 5.511462222784758e-07
+        },
+        {
+          "fraction": 0.5,
+          "baseline_return": 0.0,
+          "switch_return": 0.07500000000000001,
+          "baseline_policy_kl": 3.925032215192914e-06,
+          "switch_policy_kl": 3.948432276956737e-06
+        },
+        {
+          "fraction": 0.75,
+          "baseline_return": 0.0,
+          "switch_return": 0.575,
+          "baseline_policy_kl": 1.40147510683164e-05,
+          "switch_policy_kl": 1.3979652139823884e-05
+        },
+        {
+          "fraction": 1.0,
+          "baseline_return": 0.0,
+          "switch_return": 0.575,
+          "baseline_policy_kl": 1.7582478758413344e-05,
+          "switch_policy_kl": 1.7658387369010596e-05
+        }
+      ],
+      "top_recurrent": [
+        {
+          "fraction": 0.0,
+          "baseline_return": 0.0,
+          "switch_return": 0.325,
+          "baseline_policy_kl": -3.727882176285391e-09,
+          "switch_policy_kl": -3.6149026572118714e-09
+        },
+        {
+          "fraction": 0.25,
+          "baseline_return": 0.0,
+          "switch_return": 0.4375,
+          "baseline_policy_kl": 0.00013306133972946555,
+          "switch_policy_kl": 0.00013274924538563937
+        },
+        {
+          "fraction": 0.5,
+          "baseline_return": 0.0,
+          "switch_return": 0.30000000000000004,
+          "baseline_policy_kl": 0.0003725302280508913,
+          "switch_policy_kl": 0.0003695351899659727
+        },
+        {
+          "fraction": 0.75,
+          "baseline_return": 0.0,
+          "switch_return": 0.037500000000000006,
+          "baseline_policy_kl": 0.0010130142036359757,
+          "switch_policy_kl": 0.0010006476170383394
+        },
+        {
+          "fraction": 1.0,
+          "baseline_return": 0.0,
+          "switch_return": 0.525,
+          "baseline_policy_kl": 0.0015479138842783868,
+          "switch_policy_kl": 0.0015391524753067642
+        }
+      ],
+      "random_recurrent": [
+        {
+          "fraction": 0.0,
+          "baseline_return": 0.0,
+          "switch_return": 0.575,
+          "baseline_policy_kl": 3.055750581459904e-09,
+          "switch_policy_kl": 3.3756863615508336e-09
+        },
+        {
+          "fraction": 0.25,
+          "baseline_return": 0.0,
+          "switch_return": 0.2,
+          "baseline_policy_kl": 2.566037292126566e-05,
+          "switch_policy_kl": 2.4569281376898288e-05
+        },
+        {
+          "fraction": 0.5,
+          "baseline_return": 0.0,
+          "switch_return": 0.4375,
+          "baseline_policy_kl": 3.106696327449754e-05,
+          "switch_policy_kl": 2.9923811089247464e-05
+        },
+        {
+          "fraction": 0.75,
+          "baseline_return": 0.0,
+          "switch_return": 0.2,
+          "baseline_policy_kl": 0.00033256804512348025,
+          "switch_policy_kl": 0.0003291074164008023
+        },
+        {
+          "fraction": 1.0,
+          "baseline_return": 0.0,
+          "switch_return": 0.5625,
+          "baseline_policy_kl": 0.0003863695276231738,
+          "switch_policy_kl": 0.0003792252263519913
+        }
+      ]
+    },
+    "motor_reacher_lesion_curves": {
+      "neuromod_context": [
+        {
+          "fraction": 0.0,
+          "nominal_return": -11.043019826308145,
+          "shifted_return": -11.768157156858214,
+          "action_mse_nominal": 0.0,
+          "action_mse_shifted": 0.0
+        },
+        {
+          "fraction": 0.25,
+          "nominal_return": -10.968620226465353,
+          "shifted_return": -11.77892672558861,
+          "action_mse_nominal": 1.621827567381088e-07,
+          "action_mse_shifted": 1.701917260358658e-07
+        },
+        {
+          "fraction": 0.5,
+          "nominal_return": -11.078898877724491,
+          "shifted_return": -11.604319897053697,
+          "action_mse_nominal": 5.645004786947183e-07,
+          "action_mse_shifted": 5.800158208701944e-07
+        },
+        {
+          "fraction": 0.75,
+          "nominal_return": -11.167654962781583,
+          "shifted_return": -11.713550156757293,
+          "action_mse_nominal": 1.3169111974301965e-06,
+          "action_mse_shifted": 1.3273611160968813e-06
+        },
+        {
+          "fraction": 1.0,
+          "nominal_return": -11.161671504516113,
+          "shifted_return": -11.542529788838612,
+          "action_mse_nominal": 2.285352316183283e-06,
+          "action_mse_shifted": 2.283401615178112e-06
+        }
+      ],
+      "top_recurrent": [
+        {
+          "fraction": 0.0,
+          "nominal_return": -11.043019826308145,
+          "shifted_return": -11.768157156858214,
+          "action_mse_nominal": 0.0,
+          "action_mse_shifted": 0.0
+        },
+        {
+          "fraction": 0.25,
+          "nominal_return": -11.534608750838226,
+          "shifted_return": -11.678729221385597,
+          "action_mse_nominal": 0.00058757270242495,
+          "action_mse_shifted": 0.0005707952171117843
+        },
+        {
+          "fraction": 0.5,
+          "nominal_return": -10.878764316020272,
+          "shifted_return": -11.39713029162215,
+          "action_mse_nominal": 0.0008440048897318775,
+          "action_mse_shifted": 0.0008579949151074592
+        },
+        {
+          "fraction": 0.75,
+          "nominal_return": -10.708445848789873,
+          "shifted_return": -10.714812632124348,
+          "action_mse_nominal": 0.0007176104094348072,
+          "action_mse_shifted": 0.0007161703183373902
+        },
+        {
+          "fraction": 1.0,
+          "nominal_return": -8.652061201601727,
+          "shifted_return": -9.040642538944441,
+          "action_mse_nominal": 0.0006681160761581851,
+          "action_mse_shifted": 0.0006972870831229253
+        }
+      ],
+      "random_recurrent": [
+        {
+          "fraction": 0.0,
+          "nominal_return": -11.043019826308145,
+          "shifted_return": -11.768157156858214,
+          "action_mse_nominal": 0.0,
+          "action_mse_shifted": 0.0
+        },
+        {
+          "fraction": 0.25,
+          "nominal_return": -10.418091590428356,
+          "shifted_return": -10.929316664595547,
+          "action_mse_nominal": 0.00019826418103519928,
+          "action_mse_shifted": 0.00020644300870105306
+        },
+        {
+          "fraction": 0.5,
+          "nominal_return": -11.998301944943428,
+          "shifted_return": -12.615414652300371,
+          "action_mse_nominal": 0.000344369440530438,
+          "action_mse_shifted": 0.000358494971197653
+        },
+        {
+          "fraction": 0.75,
+          "nominal_return": -10.650539326498302,
+          "shifted_return": -11.083991286122137,
+          "action_mse_nominal": 0.0011554470182939744,
+          "action_mse_shifted": 0.00116666771422994
+        },
+        {
+          "fraction": 1.0,
+          "nominal_return": -10.862546324492014,
+          "shifted_return": -11.328270537057799,
+          "action_mse_nominal": 0.0013768242602236569,
+          "action_mse_shifted": 0.00140458390446535
+        }
+      ]
+    },
+    "counterfactual_control": {
+      "slope": 0.9679156470918258,
+      "intercept": 2.2952103982060334e-05,
+      "r": 0.9986277556786144,
+      "r2": 0.9972573944117064,
+      "p_two_sided": 5.404684938729072e-40,
+      "pred_shifts": [
+        -0.0015275853220373392,
+        -0.0007004818762652576,
+        0.0034087365493178368,
+        -0.0004760488518513739,
+        -2.2345513571053743e-05,
+        0.0023714571725577116,
+        0.0012950887903571129,
+        -0.005069891922175884,
+        -0.0005664038471877575,
+        -0.0011489556636661291,
+        0.0020600787829607725,
+        0.00019324442837387323,
+        -0.0006335580255836248,
+        -0.003815283300355077,
+        -0.0007138261571526527,
+        -0.0024388269521296024,
+        0.0010371843818575144,
+        0.00033081742003560066,
+        -0.0007063159719109535,
+        -0.0009037097916007042,
+        0.000366375083103776,
+        0.0046262661926448345,
+        -0.0008133983938023448,
+        0.000766165554523468,
+        0.0009967116639018059,
+        -0.00015264208195731044,
+        0.0004903617082163692,
+        -0.0041659800335764885,
+        0.002704163081943989,
+        -0.0006953293923288584,
+        0.0010741493897512555,
+        0.0019527890253812075
+      ],
+      "actual_shifts": [
+        -0.0015418380498886108,
+        -0.000655442476272583,
+        0.003518432378768921,
+        -0.000479087233543396,
+        -4.8220157623291016e-05,
+        0.0023369044065475464,
+        0.001212000846862793,
+        -0.004875063896179199,
+        -0.0005751252174377441,
+        -0.00114518404006958,
+        0.0018718689680099487,
+        0.0001614689826965332,
+        -0.0006254911422729492,
+        -0.0037177205085754395,
+        -0.0007061660289764404,
+        -0.002298608422279358,
+        0.0010213255882263184,
+        0.0003311336040496826,
+        -0.0006771385669708252,
+        -0.0009882599115371704,
+        0.0002937912940979004,
+        0.004586830735206604,
+        -0.0008071660995483398,
+        0.0007603392004966736,
+        0.000952601432800293,
+        -0.00015464425086975098,
+        0.0007326900959014893,
+        -0.003628164529800415,
+        0.002699121832847595,
+        -0.0007189810276031494,
+        0.0010944902896881104,
+        0.0019549131393432617
+      ]
+    }
+  },
+  "total_wall_clock_sec": 105.61
+}

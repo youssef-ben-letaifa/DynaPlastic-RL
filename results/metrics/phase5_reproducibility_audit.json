@@ -1,0 +1,330 @@
+{
+  "all_checks_passed": true,
+  "n_checks": 54,
+  "checks": [
+    {
+      "check": "artifact:environment_snapshot.json",
+      "path": "results\\environment_snapshot.json",
+      "ok": true,
+      "bytes": 3555
+    },
+    {
+      "check": "artifact:split_manifests.json",
+      "path": "results\\split_manifests.json",
+      "ok": true,
+      "bytes": 9671
+    },
+    {
+      "check": "artifact:metrics/phase1_data_audit.json",
+      "path": "results\\metrics\\phase1_data_audit.json",
+      "ok": true,
+      "bytes": 10514
+    },
+    {
+      "check": "artifact:metrics/phase2_smoke_test.json",
+      "path": "results\\metrics\\phase2_smoke_test.json",
+      "ok": true,
+      "bytes": 2665
+    },
+    {
+      "check": "artifact:metrics/phase3_summary.json",
+      "path": "results\\metrics\\phase3_summary.json",
+      "ok": true,
+      "bytes": 83388
+    },
+    {
+      "check": "artifact:metrics/phase3_cognitive_runs.json",
+      "path": "results\\metrics\\phase3_cognitive_runs.json",
+      "ok": true,
+      "bytes": 990995
+    },
+    {
+      "check": "artifact:metrics/phase3_motor_runs.json",
+      "path": "results\\metrics\\phase3_motor_runs.json",
+      "ok": true,
+      "bytes": 421566
+    },
+    {
+      "check": "artifact:metrics/phase3_delay_bptt.json",
+      "path": "results\\metrics\\phase3_delay_bptt.json",
+      "ok": true,
+      "bytes": 8972
+    },
+    {
+      "check": "artifact:metrics/phase3_delay_rl.json",
+      "path": "results\\metrics\\phase3_delay_rl.json",
+      "ok": true,
+      "bytes": 162119
+    },
+    {
+      "check": "artifact:metrics/phase4_alignment.json",
+      "path": "results\\metrics\\phase4_alignment.json",
+      "ok": true,
+      "bytes": 80663
+    },
+    {
+      "check": "artifact:metrics/phase4_v2_matched_modal.json",
+      "path": "results\\metrics\\phase4_v2_matched_modal.json",
+      "ok": true,
+      "bytes": 27368
+    },
+    {
+      "check": "artifact:metrics/deep_continual_study.json",
+      "path": "results\\metrics\\deep_continual_study.json",
+      "ok": true,
+      "bytes": 845580
+    },
+    {
+      "check": "artifact:metrics/dp_cet_order_ablation.json",
+      "path": "results\\metrics\\dp_cet_order_ablation.json",
+      "ok": true,
+      "bytes": 298905
+    },
+    {
+      "check": "artifact:metrics/upgrade_experiments_summary.json",
+      "path": "results\\metrics\\upgrade_experiments_summary.json",
+      "ok": true,
+      "bytes": 9987
+    },
+    {
+      "check": "artifact:metrics/per_task_summary.csv",
+      "path": "results\\metrics\\per_task_summary.csv",
+      "ok": true,
+      "bytes": 5855
+    },
+    {
+      "check": "artifact:metrics/real_anatomy_and_spatiotemporal.json",
+      "path": "results\\metrics\\real_anatomy_and_spatiotemporal.json",
+      "ok": true,
+      "bytes": 260039
+    },
+    {
+      "check": "figure_pdf:fig01_architecture_hero",
+      "path": "results\\figures\\fig01_architecture_hero.pdf",
+      "ok": true,
+      "bytes": 81982
+    },
+    {
+      "check": "figure_png:fig01_architecture_hero",
+      "path": "results\\figures\\fig01_architecture_hero.png",
+      "ok": true,
+      "bytes": 681554
+    },
+    {
+      "check": "figure_pdf:fig02_benchmark_cohort",
+      "path": "results\\figures\\fig02_benchmark_cohort.pdf",
+      "ok": true,
+      "bytes": 35224
+    },
+    {
+      "check": "figure_png:fig02_benchmark_cohort",
+      "path": "results\\figures\\fig02_benchmark_cohort.png",
+      "ok": true,
+      "bytes": 249625
+    },
+    {
+      "check": "figure_pdf:fig03_continual_radar_and_distributions",
+      "path": "results\\figures\\fig03_continual_radar_and_distributions.pdf",
+      "ok": true,
+      "bytes": 50846
+    },
+    {
+      "check": "figure_png:fig03_continual_radar_and_distributions",
+      "path": "results\\figures\\fig03_continual_radar_and_distributions.png",
+      "ok": true,
+      "bytes": 634846
+    },
+    {
+      "check": "figure_pdf:fig04_learning_curves_and_recovery",
+      "path": "results\\figures\\fig04_learning_curves_and_recovery.pdf",
+      "ok": true,
+      "bytes": 59999
+    },
+    {
+      "check": "figure_png:fig04_learning_curves_and_recovery",
+      "path": "results\\figures\\fig04_learning_curves_and_recovery.png",
+      "ok": true,
+      "bytes": 1032943
+    },
+    {
+      "check": "figure_pdf:fig05_vignette_delayed_credit",
+      "path": "results\\figures\\fig05_vignette_delayed_credit.pdf",
+      "ok": true,
+      "bytes": 38069
+    },
+    {
+      "check": "figure_png:fig05_vignette_delayed_credit",
+      "path": "results\\figures\\fig05_vignette_delayed_credit.png",
+      "ok": true,
+      "bytes": 226091
+    },
+    {
+      "check": "figure_pdf:fig06_vignette_identity_and_causal",
+      "path": "results\\figures\\fig06_vignette_identity_and_causal.pdf",
+      "ok": true,
+      "bytes": 46700
+    },
+    {
+      "check": "figure_png:fig06_vignette_identity_and_causal",
+      "path": "results\\figures\\fig06_vignette_identity_and_causal.png",
+      "ok": true,
+      "bytes": 360582
+    },
+    {
+      "check": "figure_pdf:fig07_pipeline_extended_schematic",
+      "path": "results\\figures\\fig07_pipeline_extended_schematic.pdf",
+      "ok": true,
+      "bytes": 56844
+    },
+    {
+      "check": "figure_png:fig07_pipeline_extended_schematic",
+      "path": "results\\figures\\fig07_pipeline_extended_schematic.png",
+      "ok": true,
+      "bytes": 564014
+    },
+    {
+      "check": "figure_pdf:fig08_rliable_continual_rl",
+      "path": "results\\figures\\fig08_rliable_continual_rl.pdf",
+      "ok": true,
+      "bytes": 46618
+    },
+    {
+      "check": "figure_png:fig08_rliable_continual_rl",
+      "path": "results\\figures\\fig08_rliable_continual_rl.png",
+      "ok": true,
+      "bytes": 387974
+    },
+    {
+      "check": "figure_pdf:fig09_delay_credit_and_order_ablation",
+      "path": "results\\figures\\fig09_delay_credit_and_order_ablation.pdf",
+      "ok": true,
+      "bytes": 39760
+    },
+    {
+      "check": "figure_png:fig09_delay_credit_and_order_ablation",
+      "path": "results\\figures\\fig09_delay_credit_and_order_ablation.png",
+      "ok": true,
+      "bytes": 280778
+    },
+    {
+      "check": "figure_pdf:fig10_plasticity_dynamics_and_readiness",
+      "path": "results\\figures\\fig10_plasticity_dynamics_and_readiness.pdf",
+      "ok": true,
+      "bytes": 62394
+    },
+    {
+      "check": "figure_png:fig10_plasticity_dynamics_and_readiness",
+      "path": "results\\figures\\fig10_plasticity_dynamics_and_readiness.png",
+      "ok": true,
+      "bytes": 1279654
+    },
+    {
+      "check": "figure_pdf:fig11_deep_continual_benchmark",
+      "path": "results\\figures\\fig11_deep_continual_benchmark.pdf",
+      "ok": true,
+      "bytes": 39549
+    },
+    {
+      "check": "figure_png:fig11_deep_continual_benchmark",
+      "path": "results\\figures\\fig11_deep_continual_benchmark.png",
+      "ok": true,
+      "bytes": 248788
+    },
+    {
+      "check": "figure_pdf:fig12_brain_alignment_matched_modal",
+      "path": "results\\figures\\fig12_brain_alignment_matched_modal.pdf",
+      "ok": true,
+      "bytes": 47630
+    },
+    {
+      "check": "figure_png:fig12_brain_alignment_matched_modal",
+      "path": "results\\figures\\fig12_brain_alignment_matched_modal.png",
+      "ok": true,
+      "bytes": 751465
+    },
+    {
+      "check": "figure_pdf:fig13_ibl_per_animal_and_lab_atlas",
+      "path": "results\\figures\\fig13_ibl_per_animal_and_lab_atlas.pdf",
+      "ok": true,
+      "bytes": 43961
+    },
+    {
+      "check": "figure_png:fig13_ibl_per_animal_and_lab_atlas",
+      "path": "results\\figures\\fig13_ibl_per_animal_and_lab_atlas.png",
+      "ok": true,
+      "bytes": 289810
+    },
+    {
+      "check": "figure_pdf:fig14_causal_lesions_and_controllability",
+      "path": "results\\figures\\fig14_causal_lesions_and_controllability.pdf",
+      "ok": true,
+      "bytes": 39838
+    },
+    {
+      "check": "figure_png:fig14_causal_lesions_and_controllability",
+      "path": "results\\figures\\fig14_causal_lesions_and_controllability.png",
+      "ok": true,
+      "bytes": 341313
+    },
+    {
+      "check": "figure_pdf:fig15_ablation_matrix_and_failure_atlas",
+      "path": "results\\figures\\fig15_ablation_matrix_and_failure_atlas.pdf",
+      "ok": true,
+      "bytes": 44303
+    },
+    {
+      "check": "figure_png:fig15_ablation_matrix_and_failure_atlas",
+      "path": "results\\figures\\fig15_ablation_matrix_and_failure_atlas.png",
+      "ok": true,
+      "bytes": 310295
+    },
+    {
+      "check": "figure_pdf:fig16_ibl_allen_ccf_anatomy",
+      "path": "results\\figures\\fig16_ibl_allen_ccf_anatomy.pdf",
+      "ok": true,
+      "bytes": 808453
+    },
+    {
+      "check": "figure_png:fig16_ibl_allen_ccf_anatomy",
+      "path": "results\\figures\\fig16_ibl_allen_ccf_anatomy.png",
+      "ok": true,
+      "bytes": 1915875
+    },
+    {
+      "check": "figure_pdf:fig17_mcmaze_spatial_temporal_alignment",
+      "path": "results\\figures\\fig17_mcmaze_spatial_temporal_alignment.pdf",
+      "ok": true,
+      "bytes": 73996
+    },
+    {
+      "check": "figure_png:fig17_mcmaze_spatial_temporal_alignment",
+      "path": "results\\figures\\fig17_mcmaze_spatial_temporal_alignment.png",
+      "ok": true,
+      "bytes": 918569
+    },
+    {
+      "check": "figure_pdf:fig18_universal_leaderboards_and_polar_ranks",
+      "path": "results\\figures\\fig18_universal_leaderboards_and_polar_ranks.pdf",
+      "ok": true,
+      "bytes": 68833
+    },
+    {
+      "check": "figure_png:fig18_universal_leaderboards_and_polar_ranks",
+      "path": "results\\figures\\fig18_universal_leaderboards_and_polar_ranks.png",
+      "ok": true,
+      "bytes": 967770
+    },
+    {
+      "check": "hparam_sweep.csv",
+      "path": "results\\metrics\\hparam_sweep.csv",
+      "ok": true,
+      "bytes": 1658
+    },
+    {
+      "check": "jsonl_provenance_stamps",
+      "ok": true,
+      "n_logs": 24,
+      "missing": []
+    }
+  ]
+}

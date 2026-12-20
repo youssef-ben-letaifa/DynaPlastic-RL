@@ -1,0 +1,47 @@
+# DynaPlastic-RL Base Configuration (Phase 0 Scaffold)
+# All experiment configs inherit or override values explicitly for SHA-256 provenance hashing.
+
+project:
+  name: "DynaPlastic-RL"
+  schema_version: "0.1.0"
+  device: "cpu"
+
+compute:
+  omp_num_threads_worker: 1
+  mkl_num_threads_worker: 1
+  openblas_num_threads_worker: 1
+  n_env_workers: 8
+  max_cpu_threads_main: 8
+  torch_deterministic: true
+
+reproducibility:
+  default_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  smoke_test_seeds: [0, 1]
+  log_dir: "results/raw_logs"
+  metrics_dir: "results/metrics"
+  figures_dir: "results/figures"
+
+network:
+  hidden_size: 96
+  param_match_tolerance: 0.05
+  rnn_type: "gru"
+
+dp_cet:
+  cascade_order_options: [1, 2, 3, 4]
+  default_cascade_order: 3
+  reward_delays: [10, 50, 100, 250]
+
+or_hp:
+  smooth_leaky_alpha: 0.05
+  smooth_leaky_beta: 2.0
+  readiness_window: 50
+
+lr_ncg:
+  rank: 8
+  tonic_ema_beta: 0.99
+
+evaluation:
+  rliable_bootstrap_reps: 50000
+  rliable_poi_reps: 2000
+  hierarchical_bootstrap_reps: 10000
+  fdr_method: "fdr_bh"

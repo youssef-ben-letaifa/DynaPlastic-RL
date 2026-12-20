@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "DynaPlastic-RL: Homeostatic Neuromodulated Cascading Plasticity for Non-Stationary Closed-Loop Control & Causal Dynamical Brain-AI Evaluation"
+message: "If you use this code, benchmarks, or neural alignment tools in your research, please cite this repository."
+type: software
+authors:
+  - name: "DynaPlastic-RL Research Team"
+    affiliation: "Sousse Research"
+license: MIT
+date-released: "2026-12-20"
+keywords:
+  - continual-reinforcement-learning
+  - eligibility-traces
+  - neuromodulation
+  - plasticity
+  - brain-ai-alignment
+  - systems-neuroscience
+  - ibl
+  - mc-maze

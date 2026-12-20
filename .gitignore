@@ -1,0 +1,61 @@
+# Private / unpublished writing artifacts (excluded from public repo)
+Report/
+manuscript/
+
+# Raw downloaded datasets & atlas caches (2.1 GB; fetch via scripts)
+data_cache/
+
+# Heavy binary model weights & raw array dumps
+results/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.nwb
+*.npz
+*.npy
+*.h5
+*.hdf5
+
+# Python environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Runtime, OS, and IDE noise
+MUJOCO_LOG.TXT
+desktop.ini
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+
+# Secrets & local environment files
+.env
+.env.*
+*.pem
+*.key
+credentials.json

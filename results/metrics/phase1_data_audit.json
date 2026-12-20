@@ -1,0 +1,362 @@
+{
+  "datasets": {
+    "ibl_brainwide_subset": {
+      "name": "ibl_brainwide_subset",
+      "n_samples_total": 1440,
+      "n_samples_valid": 1440,
+      "n_nan_margin_samples": 0,
+      "n_neurons": 32,
+      "n_subjects": 12,
+      "n_sessions": 12,
+      "n_conditions": 8,
+      "splits": {
+        "train": {
+          "n_samples": 840,
+          "subjects": [
+            "CSH_ZAD_025",
+            "DY_016",
+            "KS042",
+            "KS043",
+            "NR_0019",
+            "ZFM-01577",
+            "dop_48"
+          ],
+          "sessions": [
+            "cortexlab/Subjects/KS042/2020-11-23/001",
+            "cortexlab/Subjects/KS043/2020-12-05/001",
+            "danlab/Subjects/DY_016/2020-09-11/001",
+            "mainenlab/Subjects/ZFM-01577/2020-10-28/001",
+            "steinmetzlab/Subjects/NR_0019/2022-04-29/001",
+            "wittenlab/Subjects/dop_48/2022-06-19/002",
+            "zadorlab/Subjects/CSH_ZAD_025/2020-07-26/001"
+          ],
+          "conditions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "val": {
+          "n_samples": 240,
+          "subjects": [
+            "DY_018",
+            "NR_0017"
+          ],
+          "sessions": [
+            "danlab/Subjects/DY_018/2020-10-15/001",
+            "steinmetzlab/Subjects/NR_0017/2022-03-14/002"
+          ],
+          "conditions": [
+            0,
+            1,
+            4,
+            5
+          ]
+        },
+        "test": {
+          "n_samples": 360,
+          "subjects": [
+            "CSH_ZAD_026",
+            "ZFM-01576",
+            "dop_47"
+          ],
+          "sessions": [
+            "mainenlab/Subjects/ZFM-01576/2020-12-01/001",
+            "wittenlab/Subjects/dop_47/2022-06-05/001",
+            "zadorlab/Subjects/CSH_ZAD_026/2020-08-14/002"
+          ],
+          "conditions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "metadata": {
+        "source": "AWS Open Data S3 s3://ibl-brain-wide-map-public (anonymous unsigned, Nature 2025)",
+        "window_sec": [
+          -0.1,
+          0.5
+        ],
+        "aligned_to": "stimOn_times",
+        "sessions_loaded": [
+          {
+            "lab": "steinmetzlab",
+            "subject": "NR_0017",
+            "session": "steinmetzlab/Subjects/NR_0017/2022-03-14/002",
+            "probe_prefix": "data/steinmetzlab/Subjects/NR_0017/2022-03-14/002/alf/probe01/pykilosort/",
+            "n_trials": 120,
+            "n_active_units": 32
+          },
+          {
+            "lab": "steinmetzlab",
+            "subject": "NR_0019",
+            "session": "steinmetzlab/Subjects/NR_0019/2022-04-29/001",
+            "probe_prefix": "data/steinmetzlab/Subjects/NR_0019/2022-04-29/001/alf/probe00/pykilosort/",
+            "n_trials": 120,
+            "n_active_units": 32
+          },
+          {
+            "lab": "cortexlab",
+            "subject": "KS042",
+            "session": "cortexlab/Subjects/KS042/2020-11-23/001",
+            "probe_prefix": "data/cortexlab/Subjects/KS042/2020-11-23/001/alf/probe00/pykilosort/",
+            "n_trials": 120,
+            "n_active_units": 32
+          },
+          {
+            "lab": "cortexlab",
+            "subject": "KS043",
+            "session": "cortexlab/Subjects/KS043/2020-12-05/001",
+            "probe_prefix": "data/cortexlab/Subjects/KS043/2020-12-05/001/alf/probe00/pykilosort/",
+            "n_trials": 120,
+            "n_active_units": 32
+          },
+          {
+            "lab": "wittenlab",
+            "subject": "dop_47",
+            "session": "wittenlab/Subjects/dop_47/2022-06-05/001",
+            "probe_prefix": "data/wittenlab/Subjects/dop_47/2022-06-05/001/alf/probe00/pykilosort/",
+            "n_trials": 120,
+            "n_active_units": 32
+          },
+          {
+            "lab": "wittenlab",
+            "subject": "dop_48",
+            "session": "wittenlab/Subjects/dop_48/2022-06-19/002",
+            "probe_prefix": "data/wittenlab/Subjects/dop_48/2022-06-19/002/alf/probe00/pykilosort/",
+            "n_trials": 120,
+            "n_active_units": 32
+          },
+          {
+            "lab": "zadorlab",
+            "subject": "CSH_ZAD_025",
+            "session": "zadorlab/Subjects/CSH_ZAD_025/2020-07-26/001",
+            "probe_prefix": "data/zadorlab/Subjects/CSH_ZAD_025/2020-07-26/001/alf/probe00/pykilosort/",
+            "n_trials": 120,
+            "n_active_units": 32
+          },
+          {
+            "lab": "zadorlab",
+            "subject": "CSH_ZAD_026",
+            "session": "zadorlab/Subjects/CSH_ZAD_026/2020-08-14/002",
+            "probe_prefix": "data/zadorlab/Subjects/CSH_ZAD_026/2020-08-14/002/alf/probe00/pykilosort/",
+            "n_trials": 120,
+            "n_active_units": 32
+          },
+          {
+            "lab": "danlab",
+            "subject": "DY_016",
+            "session": "danlab/Subjects/DY_016/2020-09-11/001",
+            "probe_prefix": "data/danlab/Subjects/DY_016/2020-09-11/001/alf/probe00/pykilosort/",
+            "n_trials": 120,
+            "n_active_units": 32
+          },
+          {
+            "lab": "danlab",
+            "subject": "DY_018",
+            "session": "danlab/Subjects/DY_018/2020-10-15/001",
+            "probe_prefix": "data/danlab/Subjects/DY_018/2020-10-15/001/alf/probe00/pykilosort/",
+            "n_trials": 120,
+            "n_active_units": 32
+          },
+          {
+            "lab": "mainenlab",
+            "subject": "ZFM-01576",
+            "session": "mainenlab/Subjects/ZFM-01576/2020-12-01/001",
+            "probe_prefix": "data/mainenlab/Subjects/ZFM-01576/2020-12-01/001/alf/probe00/pykilosort/",
+            "n_trials": 120,
+            "n_active_units": 32
+          },
+          {
+            "lab": "mainenlab",
+            "subject": "ZFM-01577",
+            "session": "mainenlab/Subjects/ZFM-01577/2020-10-28/001",
+            "probe_prefix": "data/mainenlab/Subjects/ZFM-01577/2020-10-28/001/alf/probe00/pykilosort/",
+            "n_trials": 120,
+            "n_active_units": 32
+          }
+        ],
+        "n_failed_candidates": 0,
+        "sample_failures": [],
+        "split_strategy": "animal_disjoint_60_20_20",
+        "seed": 0
+      },
+      "data_sha256": "630f9cc9c2e6129ad25d3301c06e663cf0de57e87841f3ca1328b81ffd941973",
+      "cache_size_mb": 1431.3
+    },
+    "mcmaze_000128": {
+      "name": "mcmaze_000128",
+      "n_samples_total": 5398,
+      "n_samples_valid": 5000,
+      "n_nan_margin_samples": 398,
+      "n_neurons": 182,
+      "n_subjects": 1,
+      "n_sessions": 1,
+      "n_conditions": 36,
+      "splits": {
+        "train": {
+          "n_samples": 2875,
+          "subjects": [
+            "Jenkins"
+          ],
+          "sessions": [
+            "full"
+          ],
+          "conditions": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            8,
+            10,
+            11,
+            12,
+            13,
+            15,
+            19,
+            21,
+            22,
+            23,
+            24,
+            26,
+            30,
+            32,
+            34,
+            38,
+            39
+          ]
+        },
+        "val": {
+          "n_samples": 825,
+          "subjects": [
+            "Jenkins"
+          ],
+          "sessions": [
+            "full"
+          ],
+          "conditions": [
+            7,
+            9,
+            16,
+            17,
+            20,
+            29,
+            36
+          ]
+        },
+        "test": {
+          "n_samples": 1300,
+          "subjects": [
+            "Jenkins"
+          ],
+          "sessions": [
+            "full"
+          ],
+          "conditions": [
+            18,
+            25,
+            28,
+            31,
+            33,
+            35,
+            37
+          ]
+        }
+      },
+      "metadata": {
+        "source": "DANDI:000128",
+        "asset_path": "sub-Jenkins/sub-Jenkins_ses-full_desc-train_behavior+ecephys.nwb",
+        "asset_size_bytes": 690612247,
+        "bin_ms": 20,
+        "n_trials_loaded": 200,
+        "align_col": "move_onset_time",
+        "cond_col": "trial_type",
+        "split_strategy": "condition_disjoint_60_20_20_with_nan_margins",
+        "nan_margin_bins_per_gap": 2,
+        "seed": 0
+      },
+      "data_sha256": "a35e4c5f3b8e78800a4f6c509c744cdc9f15cb3b6ff69986e5bbf7a308626931",
+      "cache_size_mb": 686.79
+    },
+    "mcmaze_000140": {
+      "name": "mcmaze_000140",
+      "n_samples_total": 2023,
+      "n_samples_valid": 1875,
+      "n_nan_margin_samples": 148,
+      "n_neurons": 142,
+      "n_subjects": 1,
+      "n_sessions": 1,
+      "n_conditions": 9,
+      "splits": {
+        "train": {
+          "n_samples": 1000,
+          "subjects": [
+            "Jenkins"
+          ],
+          "sessions": [
+            "small"
+          ],
+          "conditions": [
+            4,
+            6,
+            7,
+            8,
+            10
+          ]
+        },
+        "val": {
+          "n_samples": 425,
+          "subjects": [
+            "Jenkins"
+          ],
+          "sessions": [
+            "small"
+          ],
+          "conditions": [
+            11,
+            12
+          ]
+        },
+        "test": {
+          "n_samples": 450,
+          "subjects": [
+            "Jenkins"
+          ],
+          "sessions": [
+            "small"
+          ],
+          "conditions": [
+            2,
+            3
+          ]
+        }
+      },
+      "metadata": {
+        "source": "DANDI:000140",
+        "asset_path": "sub-Jenkins/sub-Jenkins_ses-small_desc-train_behavior+ecephys.nwb",
+        "asset_size_bytes": 29207528,
+        "bin_ms": 20,
+        "n_trials_loaded": 75,
+        "align_col": "move_onset_time",
+        "cond_col": "trial_type",
+        "split_strategy": "condition_disjoint_60_20_20_with_nan_margins",
+        "nan_margin_bins_per_gap": 2,
+        "seed": 0
+      },
+      "data_sha256": "f453a39fc799b70da617580310edee94886ba4ad4d16ea12a1a12cfbeb3274fe",
+      "cache_size_mb": 686.79
+    }
+  },
+  "errors": {}
+}

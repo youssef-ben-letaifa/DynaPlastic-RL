@@ -1,0 +1,322 @@
+[
+  {
+    "delay": 10.0,
+    "seed": 0.0,
+    "gae_cosine": -0.13260388397780967,
+    "fixed_cet_cosine": 0.025778339375663553,
+    "dp_cet_cosine": -0.003879407593776309,
+    "exact_grad_norm": 0.018575653433799744
+  },
+  {
+    "delay": 10.0,
+    "seed": 1.0,
+    "gae_cosine": -0.3023832736383841,
+    "fixed_cet_cosine": -0.08482955909895706,
+    "dp_cet_cosine": -0.03233909152192769,
+    "exact_grad_norm": 0.05005570873618126
+  },
+  {
+    "delay": 10.0,
+    "seed": 2.0,
+    "gae_cosine": 0.04129550775724161,
+    "fixed_cet_cosine": 0.07720694017204703,
+    "dp_cet_cosine": -0.024443999981382896,
+    "exact_grad_norm": 0.022430693730711937
+  },
+  {
+    "delay": 10.0,
+    "seed": 3.0,
+    "gae_cosine": 0.09088711621828327,
+    "fixed_cet_cosine": 0.08999585461195983,
+    "dp_cet_cosine": 0.007843973909776182,
+    "exact_grad_norm": 0.019097276031970978
+  },
+  {
+    "delay": 10.0,
+    "seed": 4.0,
+    "gae_cosine": -0.20966634566603543,
+    "fixed_cet_cosine": -0.058709953773076806,
+    "dp_cet_cosine": -0.022989308395512508,
+    "exact_grad_norm": 0.023545537143945694
+  },
+  {
+    "delay": 10.0,
+    "seed": 5.0,
+    "gae_cosine": -0.2493035710914024,
+    "fixed_cet_cosine": -0.1309569512299945,
+    "dp_cet_cosine": -0.08755660581750009,
+    "exact_grad_norm": 0.011753985658288002
+  },
+  {
+    "delay": 10.0,
+    "seed": 6.0,
+    "gae_cosine": -0.07953341429708291,
+    "fixed_cet_cosine": 0.026062802708848237,
+    "dp_cet_cosine": 0.0034732983025820303,
+    "exact_grad_norm": 0.053992290049791336
+  },
+  {
+    "delay": 10.0,
+    "seed": 7.0,
+    "gae_cosine": -0.4511510051685613,
+    "fixed_cet_cosine": -0.12048608631094282,
+    "dp_cet_cosine": -0.05018286105614427,
+    "exact_grad_norm": 0.05233512073755264
+  },
+  {
+    "delay": 10.0,
+    "seed": 8.0,
+    "gae_cosine": 0.02027883958323591,
+    "fixed_cet_cosine": 0.11205176379815583,
+    "dp_cet_cosine": 0.013081790771406284,
+    "exact_grad_norm": 0.02876398339867592
+  },
+  {
+    "delay": 10.0,
+    "seed": 9.0,
+    "gae_cosine": -0.08553275448514677,
+    "fixed_cet_cosine": -0.05900905764200661,
+    "dp_cet_cosine": -0.07313516553094114,
+    "exact_grad_norm": 0.013239441439509392
+  },
+  {
+    "delay": 50.0,
+    "seed": 0.0,
+    "gae_cosine": 0.6130102570697575,
+    "fixed_cet_cosine": 0.03549090202070138,
+    "dp_cet_cosine": 0.005327080417501198,
+    "exact_grad_norm": 0.019115937873721123
+  },
+  {
+    "delay": 50.0,
+    "seed": 1.0,
+    "gae_cosine": -0.9419031396862585,
+    "fixed_cet_cosine": -0.09065296698673564,
+    "dp_cet_cosine": -0.013653959750658232,
+    "exact_grad_norm": 0.009029451757669449
+  },
+  {
+    "delay": 50.0,
+    "seed": 2.0,
+    "gae_cosine": -0.9805956315520457,
+    "fixed_cet_cosine": -0.06755240340779123,
+    "dp_cet_cosine": -0.01015613575937044,
+    "exact_grad_norm": 0.03617233783006668
+  },
+  {
+    "delay": 50.0,
+    "seed": 3.0,
+    "gae_cosine": -0.5097020774085822,
+    "fixed_cet_cosine": 0.015735194285388634,
+    "dp_cet_cosine": 0.002361145162510174,
+    "exact_grad_norm": 0.01002004835754633
+  },
+  {
+    "delay": 50.0,
+    "seed": 4.0,
+    "gae_cosine": -0.4970685812235113,
+    "fixed_cet_cosine": 0.10391506709956817,
+    "dp_cet_cosine": 0.015919295794964792,
+    "exact_grad_norm": 0.011960631236433983
+  },
+  {
+    "delay": 50.0,
+    "seed": 5.0,
+    "gae_cosine": -0.34947445570461294,
+    "fixed_cet_cosine": -0.2096655202824135,
+    "dp_cet_cosine": -0.03215355905194506,
+    "exact_grad_norm": 0.031378038227558136
+  },
+  {
+    "delay": 50.0,
+    "seed": 6.0,
+    "gae_cosine": -0.9312956314554326,
+    "fixed_cet_cosine": 0.1354083970842956,
+    "dp_cet_cosine": 0.020496898183314793,
+    "exact_grad_norm": 0.04990117996931076
+  },
+  {
+    "delay": 50.0,
+    "seed": 7.0,
+    "gae_cosine": -0.7586038501420337,
+    "fixed_cet_cosine": -0.0736081099050096,
+    "dp_cet_cosine": -0.011079417193010073,
+    "exact_grad_norm": 0.0205757487565279
+  },
+  {
+    "delay": 50.0,
+    "seed": 8.0,
+    "gae_cosine": 0.021473827958983335,
+    "fixed_cet_cosine": -0.20187248341910638,
+    "dp_cet_cosine": -0.030906521556495523,
+    "exact_grad_norm": 0.015334067866206169
+  },
+  {
+    "delay": 50.0,
+    "seed": 9.0,
+    "gae_cosine": 0.24547627998783633,
+    "fixed_cet_cosine": 0.0394472881673686,
+    "dp_cet_cosine": 0.0059220545174653106,
+    "exact_grad_norm": 0.024897780269384384
+  },
+  {
+    "delay": 100.0,
+    "seed": 0.0,
+    "gae_cosine": -0.9816886470497335,
+    "fixed_cet_cosine": -0.3137852984653186,
+    "dp_cet_cosine": -0.02183115979861487,
+    "exact_grad_norm": 0.03520221635699272
+  },
+  {
+    "delay": 100.0,
+    "seed": 1.0,
+    "gae_cosine": -0.8507584743769955,
+    "fixed_cet_cosine": -0.4323972978098909,
+    "dp_cet_cosine": -0.01533332025503275,
+    "exact_grad_norm": 0.009084447287023067
+  },
+  {
+    "delay": 100.0,
+    "seed": 2.0,
+    "gae_cosine": -0.9850183802212161,
+    "fixed_cet_cosine": -0.5927424894986784,
+    "dp_cet_cosine": -0.03006231540845825,
+    "exact_grad_norm": 0.03765754774212837
+  },
+  {
+    "delay": 100.0,
+    "seed": 3.0,
+    "gae_cosine": 0.8557950033060042,
+    "fixed_cet_cosine": 0.6192776958241901,
+    "dp_cet_cosine": 0.043415050695334585,
+    "exact_grad_norm": 0.014913410879671574
+  },
+  {
+    "delay": 100.0,
+    "seed": 4.0,
+    "gae_cosine": 0.9913614502639801,
+    "fixed_cet_cosine": 0.5539583832736685,
+    "dp_cet_cosine": 0.06649701462262522,
+    "exact_grad_norm": 0.0258968323469162
+  },
+  {
+    "delay": 100.0,
+    "seed": 5.0,
+    "gae_cosine": -0.9958146048275489,
+    "fixed_cet_cosine": 0.6155763542618611,
+    "dp_cet_cosine": 0.023661416628035427,
+    "exact_grad_norm": 0.05378327891230583
+  },
+  {
+    "delay": 100.0,
+    "seed": 6.0,
+    "gae_cosine": -0.9907627309726177,
+    "fixed_cet_cosine": -0.12420390624191198,
+    "dp_cet_cosine": 0.016027783564149155,
+    "exact_grad_norm": 0.12145553529262543
+  },
+  {
+    "delay": 100.0,
+    "seed": 7.0,
+    "gae_cosine": -0.5124754406009663,
+    "fixed_cet_cosine": -0.17187480163631152,
+    "dp_cet_cosine": -0.0009747446155869872,
+    "exact_grad_norm": 0.008765307255089283
+  },
+  {
+    "delay": 100.0,
+    "seed": 8.0,
+    "gae_cosine": 0.8332382668191228,
+    "fixed_cet_cosine": 0.4556966792478241,
+    "dp_cet_cosine": 0.04305153406403951,
+    "exact_grad_norm": 0.0052025169134140015
+  },
+  {
+    "delay": 100.0,
+    "seed": 9.0,
+    "gae_cosine": -0.9824874648425399,
+    "fixed_cet_cosine": -0.6406978414699641,
+    "dp_cet_cosine": -0.04500084431456524,
+    "exact_grad_norm": 0.0216758381575346
+  },
+  {
+    "delay": 250.0,
+    "seed": 0.0,
+    "gae_cosine": 0.937270280341997,
+    "fixed_cet_cosine": 0.616235676680587,
+    "dp_cet_cosine": -0.027650849457742783,
+    "exact_grad_norm": 0.019030937924981117
+  },
+  {
+    "delay": 250.0,
+    "seed": 1.0,
+    "gae_cosine": -0.8794678140597464,
+    "fixed_cet_cosine": -0.8567994679234427,
+    "dp_cet_cosine": -0.024325932176043744,
+    "exact_grad_norm": 0.007931568659842014
+  },
+  {
+    "delay": 250.0,
+    "seed": 2.0,
+    "gae_cosine": 0.8719961251660066,
+    "fixed_cet_cosine": 0.8616438257278012,
+    "dp_cet_cosine": -0.06267843907049325,
+    "exact_grad_norm": 0.010027790442109108
+  },
+  {
+    "delay": 250.0,
+    "seed": 3.0,
+    "gae_cosine": 0.8389166666220415,
+    "fixed_cet_cosine": 0.8190031250777531,
+    "dp_cet_cosine": -0.09843640347059607,
+    "exact_grad_norm": 0.01622592657804489
+  },
+  {
+    "delay": 250.0,
+    "seed": 4.0,
+    "gae_cosine": -0.9850157391181631,
+    "fixed_cet_cosine": 0.997393268818551,
+    "dp_cet_cosine": 0.17383378006950098,
+    "exact_grad_norm": 0.05122465640306473
+  },
+  {
+    "delay": 250.0,
+    "seed": 5.0,
+    "gae_cosine": -0.9975150067432665,
+    "fixed_cet_cosine": -0.9715465694489094,
+    "dp_cet_cosine": -0.0629843817496974,
+    "exact_grad_norm": 0.10132605582475662
+  },
+  {
+    "delay": 250.0,
+    "seed": 6.0,
+    "gae_cosine": -0.1960398460591089,
+    "fixed_cet_cosine": -0.19401026702787186,
+    "dp_cet_cosine": -0.006738000491455511,
+    "exact_grad_norm": 0.005607407074421644
+  },
+  {
+    "delay": 250.0,
+    "seed": 7.0,
+    "gae_cosine": -0.9233418111401834,
+    "fixed_cet_cosine": 0.8175258923469965,
+    "dp_cet_cosine": -0.0621942685613854,
+    "exact_grad_norm": 0.0023021530359983444
+  },
+  {
+    "delay": 250.0,
+    "seed": 8.0,
+    "gae_cosine": -0.9984561889850959,
+    "fixed_cet_cosine": -0.9984026170595118,
+    "dp_cet_cosine": -0.00927868519203032,
+    "exact_grad_norm": 0.042649026960134506
+  },
+  {
+    "delay": 250.0,
+    "seed": 9.0,
+    "gae_cosine": -0.9991958794742515,
+    "fixed_cet_cosine": 0.9953737917251952,
+    "dp_cet_cosine": -0.017011102634585974,
+    "exact_grad_norm": 0.09799431264400482
+  }
+]
