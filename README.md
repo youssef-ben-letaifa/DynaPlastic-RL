@@ -250,6 +250,7 @@ DynaPlastic-RL/
 ├── results/
 │   ├── metrics/                    # Verified JSON & CSV aggregated artifacts
 │   ├── figures/                    # All 18 vector PDF + 300 DPI PNG figures
+│   ├── checkpoints/                # 56 trained .pt checkpoints (13.24 MB, for Phase 4 reuse)
 │   ├── raw_logs/                   # Provenance-stamped JSONL logs
 │   ├── split_manifests.json        # SHA-256 dataset split manifests
 │   ├── environment_snapshot.json   # Sanitized hardware & package snapshot
@@ -261,7 +262,7 @@ DynaPlastic-RL/
 └── requirements.txt                # Pinned Python dependencies
 ```
 
-> **Intentionally excluded from Git (`.gitignore`):** `data_cache/` (~2.1 GB raw electrophysiology/atlas cache), `results/checkpoints/` (binary `.pt` weights), `.venv/`, runtime logs (`MUJOCO_LOG.TXT`), and private/unpublished manuscript/report drafts (`manuscript/`, `Report/`).
+> **Intentionally excluded from Git (`.gitignore`):** `data_cache/` (~2.1 GB raw electrophysiology/atlas cache), `.venv/`, runtime logs (`MUJOCO_LOG.TXT`), and private/unpublished manuscript/report drafts (`manuscript/`, `Report/`). Trained `.pt` checkpoints (`results/checkpoints/`, 56 files, 13.24 MB) are included for one-clone Phase 4 reproducibility.
 
 ---
 

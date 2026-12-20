@@ -5,9 +5,7 @@ manuscript/
 # Raw downloaded datasets & atlas caches (2.1 GB; fetch via scripts)
 data_cache/
 
-# Heavy binary model weights & raw array dumps
-results/checkpoints/
-*.pt
+# Heavy raw array dumps (results/checkpoints/*.pt are intentionally tracked for one-clone reproducibility)
 *.pth
 *.ckpt
 *.nwb

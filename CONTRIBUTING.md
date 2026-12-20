@@ -8,7 +8,7 @@ Thank you for your interest in contributing! This repository follows strict scie
 2. **Parameter Parity:** Any new recurrent baseline or ablation must be parameter-matched to the reference budget via `compute_matched_hidden_size()` in `src/algorithms/dynaplastic_rl.py`.
 3. **Provenance Stamping:** Experiment logs must record UTC timestamp, random seed, configuration SHA-256 hash, and code provenance. Never commit fabricated, rounded, or manually edited metrics.
 4. **Dual Null Controls:** New brain-alignment metrics must be evaluated against both `untrained_random_rnn` and IAAFT phase-shuffled surrogates.
-5. **Do Not Commit Heavy/Private Files:** Keep `data_cache/`, `results/checkpoints/`, `Report/`, `manuscript/`, and `.venv/` out of pull requests.
+5. **Do Not Commit Heavy/Private Files:** Keep `data_cache/`, `Report/`, `manuscript/`, and `.venv/` out of pull requests. Only commit updated `results/checkpoints/*.pt` when intentionally publishing verified model releases.
 
 ## Running Checks Locally
 
